@@ -6,10 +6,15 @@
 // `node build.mjs --local` (npm run dev) and `--watch` build into dev/build/ only (git-ignored), for working on the code.
 // `node build.mjs --dev` builds the dev variant into dist-dev/hacasa-nova-dev.js: element <hacasa-nova-dev>,
 // card custom:hacasa-nova-dev-card and its own settings key, so it runs next to the HACS install.
+//
+// Fork (CrilleBaba/HaCasa-CB): every build carries VARIANT in its names, so this fork runs next to upstream HaCasa Nova
+// in the same Home Assistant: element <hacasa-nova-cb>, card custom:hacasa-nova-cb-card, settings key hacasa_nova_cb.
+// The dev variant becomes <hacasa-nova-cb-dev>. Set VARIANT to "" to build with upstream's names again.
 import * as esbuild from "esbuild";
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
+const VARIANT = "-cb", LABEL = "CB";
 const watch = process.argv.includes("--watch");
 const dev = process.argv.includes("--dev");
 const local = watch || process.argv.includes("--local");
@@ -77,7 +82,7 @@ const stamp = {
 
 const ctx = await esbuild.context({
   entryPoints: ["src/panel.js"],
-  define: { __VERSION__: JSON.stringify(version), __SUFFIX__: JSON.stringify(dev ? "-dev" : "") },
+  define: { __VERSION__: JSON.stringify(version), __SUFFIX__: JSON.stringify(VARIANT + (dev ? "-dev" : "")), __VARIANT__: JSON.stringify(VARIANT), __LABEL__: JSON.stringify(LABEL), __DEV__: JSON.stringify(dev) },
   bundle: true,
   format: "esm",
   target: "es2020",
@@ -85,7 +90,7 @@ const ctx = await esbuild.context({
   sourcemap: watch ? "inline" : false,
   outfile: `${outdir}/${name}.js`,
   legalComments: "eof",
-  banner: { js: `/*! HaCasa Nova ${version} · MIT · https://github.com/damianeickhoff/HaCasa */` },
+  banner: { js: `/*! HaCasa Nova${LABEL ? " " + LABEL : ""} ${version} · MIT · https://github.com/CrilleBaba/HaCasa-CB */` },
   plugins: [icons, langs, mdi, stamp],
 });
 

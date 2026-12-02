@@ -3,7 +3,7 @@
 //   { "target": "\\\\homeassistant\\config\\www\\hacasa-dev" }
 // In configuration.yaml (once, then restart):
 //   panel_custom:
-//     - name: hacasa-nova-dev
+//     - name: hacasa-nova-cb-dev
 //       url_path: hacasa-dev
 //       sidebar_title: HaCasa dev
 //       sidebar_icon: mdi:flask-outline

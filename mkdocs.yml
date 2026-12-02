@@ -1,9 +1,9 @@
 site_name: HaCasa Nova
 site_description: The HaCasa reboot. A room-first Home Assistant panel, built on the Homio design by iamtherufus.
-site_url: https://damianeickhoff.github.io/HaCasa/
+site_url: https://crillebaba.github.io/HaCasa-CB/
 site_author: Damian Eickhoff
-repo_url: https://github.com/damianeickhoff/HaCasa
-repo_name: damianeickhoff/HaCasa
+repo_url: https://github.com/CrilleBaba/HaCasa-CB
+repo_name: CrilleBaba/HaCasa-CB
 edit_uri: edit/main/docs/
 copyright: HaCasa Nova · MIT · design based on <a href="https://github.com/iamtherufus/Homio">Homio</a> by iamtherufus
 
@@ -81,7 +81,7 @@ markdown_extensions:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/damianeickhoff/HaCasa
+      link: https://github.com/CrilleBaba/HaCasa-CB
       name: GitHub
     - icon: fontawesome/solid/comments
       link: https://github.com/damianeickhoff/HaCasa/discussions

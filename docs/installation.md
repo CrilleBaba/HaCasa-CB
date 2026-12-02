@@ -13,17 +13,17 @@ Both use the same settings, so you can switch later.
 
     1. Open **HACS** in Home Assistant.
     2. Open the menu (⋮, top right) and choose **Custom repositories**.
-    3. Add `https://github.com/damianeickhoff/HaCasa` with type **Dashboard**.
+    3. Add `https://github.com/CrilleBaba/HaCasa-CB` with type **Dashboard**.
     4. Search for **HaCasa Nova**, open it and choose **Download**.
     5. Reload the browser when HACS asks.
 
-    HACS installs the file at `/config/www/community/HaCasa/hacasa-nova.js`, which Home Assistant serves as `/hacsfiles/HaCasa/hacasa-nova.js`. HACS also adds it as a dashboard resource.
+    HACS installs the file at `/config/www/community/HaCasa-CB/hacasa-nova.js`, which Home Assistant serves as `/hacsfiles/HaCasa-CB/hacasa-nova.js`. HACS also adds it as a dashboard resource.
 
 === "Manual"
 
-    1. Download `hacasa-nova.js` from the [latest release](https://github.com/damianeickhoff/HaCasa/releases/latest).
-    2. Copy it to `/config/www/hacasa-nova/hacasa-nova.js`.
-    3. Its URL is `/local/hacasa-nova/hacasa-nova.js`. Use that instead of the `/hacsfiles/…` URL below.
+    1. Download `hacasa-nova.js` from the [latest release](https://github.com/CrilleBaba/HaCasa-CB/releases/latest).
+    2. Copy it to `/config/www/hacasa-nova-cb/hacasa-nova.js`.
+    3. Its URL is `/local/hacasa-nova-cb/hacasa-nova.js`. Use that instead of the `/hacsfiles/…` URL below.
     4. For the card variant, add it as a resource yourself: **Settings → Dashboards → ⋮ → Resources → Add resource**, type *JavaScript module*.
 
 ## 2a. Sidebar panel
@@ -33,20 +33,20 @@ Add this to `configuration.yaml` and restart Home Assistant:
 ```yaml
 frontend:
   extra_module_url:
-    - /hacsfiles/HaCasa/hacasa-nova.js   # loads the HaCasa logo icon for the sidebar
+    - /hacsfiles/HaCasa-CB/hacasa-nova.js   # loads the HaCasa logo icon for the sidebar
 
 panel_custom:
-  - name: hacasa-nova
-    url_path: hacasa
-    sidebar_title: HaCasa
+  - name: hacasa-nova-cb
+    url_path: hacasa-cb
+    sidebar_title: HaCasa CB
     sidebar_icon: hacasa:logo
-    module_url: /hacsfiles/HaCasa/hacasa-nova.js
+    module_url: /hacsfiles/HaCasa-CB/hacasa-nova.js
 ```
 
 | key | value |
 |---|---|
 | `name` | must be `hacasa-nova` (the element the file registers) |
-| `url_path` | the address: `http://homeassistant.local:8123/hacasa` |
+| `url_path` | the address: `http://homeassistant.local:8123/hacasa-cb` |
 | `sidebar_title` | whatever you like |
 | `sidebar_icon` | `hacasa:logo` for the HaCasa logo, or any `mdi:` icon |
 | `require_admin` | optional, `true` hides it from non-admin users |
@@ -66,7 +66,7 @@ panel_custom:
 3. Add a card and pick **HaCasa Nova**, or use the YAML editor:
 
 ```yaml
-type: custom:hacasa-nova-card
+type: custom:hacasa-nova-cb-card
 ```
 
 Inside a card the rooms are routed through the URL hash (`/dashboard-home/0#/kitchen`), so the dashboard URL itself never changes.
@@ -77,7 +77,7 @@ Inside a card the rooms are routed through the URL hash (`/dashboard-home/0#/kit
 Optionally give the card a starting configuration. It is shared by all users, and each user can still change things in the panel settings:
 
 ```yaml
-type: custom:hacasa-nova-card
+type: custom:hacasa-nova-cb-card
 config:
   title: Home.
   rooms: [living_room, kitchen, bedroom]
@@ -94,4 +94,4 @@ When a new version is out, administrators see a line in the notification row on 
 Your settings are stored in Home Assistant, not in the file, so updates never touch them.
 
 !!! note
-    The notice comes from the update entity HACS creates (`update.hacasa_nova_update`). Installed without HACS? Then the panel asks GitHub for the latest release, at most twice a day. Turn the notice off under **More → HaCasa settings → General → Check for updates**.
+    The notice comes from the update entity HACS creates (`update.hacasa_nova_cb_update`). Installed without HACS? Then the panel asks GitHub for the latest release, at most twice a day. Turn the notice off under **More → HaCasa settings → General → Check for updates**.
