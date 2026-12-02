@@ -151,10 +151,13 @@ function evState(p) {
   const sw = st(p, c.switch);
   return { soc, rng, powerW, charging, plugged, finAt, sw, name: c.name || (st(p, c.battery)?.attributes.friendly_name || "").replace(/ battery| accu| batterij/i, "") || t("Auto") };
 }
+/** Charging on/off: a switch or input_boolean toggles; a button or input_button (e.g. a charger's "authorize charging") is pressed.
+    A button has no on/off state (isOn is false), so the card always offers Charge for it. */
+const evPress = (p, id) => { const d = domain(id); p.call(d === "button" || d === "input_button" ? d : d === "input_boolean" ? "input_boolean" : "switch", d === "button" || d === "input_button" ? "press" : "toggle", { entity_id: id }); };
 export function evCard(p) {
   const e = evState(p), c = evCfg(p), key = "ev", cfg = cardCfg(p, key);
   const line = e.charging ? [t("Laadt"), e.powerW != null ? `${fmt(e.powerW / 1000, 1)} kW` : null, e.finAt ? t("klaar om {t}", { t: e.finAt.toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" }) }) : null].filter(Boolean).join(" · ") : e.plugged ? t("Aangesloten, laadt niet") : t("Niet aangesloten");
-  const sw = e.sw ? html`<div class="ctl row" @click=${ev => ev.stopPropagation()}><button class=${classMap({ on: isOn(e.sw) })} @click=${() => p.call(domain(c.switch) === "input_boolean" ? "input_boolean" : "switch", "toggle", { entity_id: c.switch })}><ha-icon icon=${isOn(e.sw) ? "mdi:stop" : "mdi:ev-station"}></ha-icon>${isOn(e.sw) ? t("Stop") : t("Laden")}</button></div>` : nothing;
+  const sw = e.sw ? html`<div class="ctl row" @click=${ev => ev.stopPropagation()}><button class=${classMap({ on: isOn(e.sw) })} @click=${() => evPress(p, c.switch)}><ha-icon icon=${isOn(e.sw) ? "mdi:stop" : "mdi:ev-station"}></ha-icon>${isOn(e.sw) ? t("Stop") : t("Laden")}</button></div>` : nothing;
   return html`<div class=${classMap({ card: true, ev: true, on: e.charging, appl: !!e.sw, ...infoCls(cfg) })} style=${`--soc:${Math.max(0, Math.min(100, e.soc ?? 0))}`} ${pressDir(p, { tap: () => p.openPopup({ type: "ev" }) })}>
     <div class="i">${uico(cfg.icon, "mdi:car-electric-outline", "ev_charger")}</div>
     <div class="c">${ovr(p, key, "state") ?? (e.charging ? t("Laadt") : e.plugged ? t("Aangesloten") : t("Auto"))}</div>
@@ -169,7 +172,7 @@ export function evPopup(p, wrap, li, modes) {
   const e = evState(p), c = evCfg(p), hm = d => d.toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" });
   const row = (id, mdi, lbl, v, sub) => st(p, id) ? li(mdi, lbl, v, { sub, onclick: () => p.moreInfo(id) }) : nothing;
   return wrap(t("Auto"), e.name, [e.soc != null ? `${Math.round(e.soc)}%` : null, e.rng != null ? `${fmt(e.rng, 0)} ${st(p, c.range)?.attributes.unit_of_measurement || "km"}` : null, e.charging ? t("laadt") : e.plugged ? t("aangesloten") : t("niet aangesloten")].filter(Boolean).join(" · "), html`
-    ${e.sw ? modes([{ label: isOn(e.sw) ? t("Stop met laden") : t("Start laden"), on: isOn(e.sw), go: () => p.call(domain(c.switch) === "input_boolean" ? "input_boolean" : "switch", "toggle", { entity_id: c.switch }) }], "n2") : nothing}
+    ${e.sw ? modes([{ label: isOn(e.sw) ? t("Stop met laden") : t("Start laden"), on: isOn(e.sw), go: () => evPress(p, c.switch) }], "n2") : nothing}
     <div class="evbar"><i style=${`width:${Math.max(0, Math.min(100, e.soc ?? 0))}%`}></i></div>
     <ul>${row(c.battery, "mdi:battery-charging-70", t("Accu"), `${Math.round(e.soc ?? 0)}%`, relTime(st(p, c.battery)?.last_updated))}${row(c.range, "mdi:map-marker-distance", t("Bereik"), `${fmt(e.rng, 0)} ${st(p, c.range)?.attributes.unit_of_measurement || "km"}`)}${row(c.power, "mdi:flash-outline", t("Laadvermogen"), e.powerW != null ? `${fmt(e.powerW / 1000, 1)} kW` : "–")}${e.finAt ? li("mdi:clock-end", t("Klaar om"), hm(e.finAt)) : nothing}${row(c.charging, "mdi:ev-station", t("Laden"), e.charging ? t("Ja") : t("Nee"))}${row(c.plug, "mdi:power-plug-outline", t("Aangesloten"), e.plugged ? t("Ja") : t("Nee"))}</ul>`);
 }
@@ -285,7 +288,7 @@ export function panelCardFields(p, key, draft, upd, row) {
     ${row(t("Laadt"), selectDoms(hass, ["binary_sensor", "sensor"], draft.charging, v => set("charging", v), t("afleiden uit het vermogen")), t("binary sensor of een status-sensor"))}
     ${row(t("Aangesloten"), select(hass, "binary_sensor", draft.plug, v => set("plug", v), { empty: t("geen") }))}
     ${row(t("Klaar om"), select(hass, "sensor", draft.finish, v => set("finish", v), { empty: t("geen"), filter: s => s.attributes.device_class === "timestamp" }), t("tijdstip waarop de accu vol is"))}
-    ${row(t("Laden aan/uit"), selectDoms(hass, ["switch", "input_boolean"], draft.switch, v => set("switch", v), t("geen")), t("knop op de kaart"))}`;
+    ${row(t("Laden aan/uit"), selectDoms(hass, ["switch", "input_boolean", "button", "input_button"], draft.switch, v => set("switch", v), t("geen")), t("knop op de kaart"))}`;
   if (key === "garden") {
     const all = Object.values(hass.states).filter(s => ["switch", "valve", "input_boolean"].includes(domain(s.entity_id))).sort((x, y) => (x.attributes.friendly_name || "").localeCompare(y.attributes.friendly_name || ""));
     const zones = draft.zones || [], showAll = !!p._zonesAll, cands = all.filter(s => showAll || zoneLike(s) || zones.includes(s.entity_id));
