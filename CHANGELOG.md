@@ -2,7 +2,7 @@
 
 HaCasa Nova CB is a fork of [HaCasa Nova](https://github.com/damianeickhoff/HaCasa). Its versions keep upstream's major.minor and count their own last number; the sections from 3.1.0 down are upstream's.
 
-## Unreleased
+## 3.1.1
 
 The first release of HaCasa Nova CB, based on HaCasa Nova 3.1.0.
 
