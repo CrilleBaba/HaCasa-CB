@@ -21,9 +21,9 @@ Both use the same settings, so you can switch later.
 
 === "Manual"
 
-    1. Download `hacasa-nova.js` from the [latest release](https://github.com/CrilleBaba/HaCasa-CB/releases/latest).
+    1. Download `hacasa-nova.js` and `hacasa-nova-loader.js` from the [latest release](https://github.com/CrilleBaba/HaCasa-CB/releases/latest).
     2. Copy it to `/config/www/hacasa-nova-cb/hacasa-nova.js`.
-    3. Its URL is `/local/hacasa-nova-cb/hacasa-nova.js`. Use that instead of the `/hacsfiles/…` URL below.
+    3. Their URLs are `/local/hacasa-nova-cb/hacasa-nova-loader.js` (panel, below) and `/local/hacasa-nova-cb/hacasa-nova.js` (dashboard resource). Use those instead of the `/hacsfiles/…` URLs below.
     4. For the card variant, add it as a resource yourself: **Settings → Dashboards → ⋮ → Resources → Add resource**, type *JavaScript module*.
 
 ## 2a. Sidebar panel
@@ -33,19 +33,20 @@ Add this to `configuration.yaml` and restart Home Assistant:
 ```yaml
 frontend:
   extra_module_url:
-    - /hacsfiles/HaCasa-CB/hacasa-nova.js   # loads the HaCasa logo icon for the sidebar
+    - /hacsfiles/HaCasa-CB/hacasa-nova-loader.js   # loads the HaCasa logo icon for the sidebar
 
 panel_custom:
   - name: hacasa-nova-cb
     url_path: hacasa-cb
     sidebar_title: HaCasa CB
     sidebar_icon: hacasa:logo
-    module_url: /hacsfiles/HaCasa-CB/hacasa-nova.js
+    module_url: /hacsfiles/HaCasa-CB/hacasa-nova-loader.js
 ```
 
 | key | value |
 |---|---|
-| `name` | must be `hacasa-nova` (the element the file registers) |
+| `name` | must be `hacasa-nova-cb` (the element the file registers) |
+| `module_url` | the loader, not the bundle itself: it makes browsers pick up an update after a reload (Home Assistant lets browsers cache `/hacsfiles` for a month) |
 | `url_path` | the address: `http://homeassistant.local:8123/hacasa-cb` |
 | `sidebar_title` | whatever you like |
 | `sidebar_icon` | `hacasa:logo` for the HaCasa logo, or any `mdi:` icon |

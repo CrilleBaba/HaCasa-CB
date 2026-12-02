@@ -86,9 +86,9 @@ You need Home Assistant **2024.4 or newer**. HaCasa Nova can run as its own side
 <details>
 <summary>Manual download (without HACS)</summary>
 
-1. Download `hacasa-nova.js` from the [latest release](https://github.com/CrilleBaba/HaCasa-CB/releases/latest).
+1. Download `hacasa-nova.js` and `hacasa-nova-loader.js` from the [latest release](https://github.com/CrilleBaba/HaCasa-CB/releases/latest).
 2. Copy it to `/config/www/hacasa-nova-cb/hacasa-nova.js`.
-3. Use `/local/hacasa-nova-cb/hacasa-nova.js` wherever the steps below say `/hacsfiles/HaCasa-CB/hacasa-nova.js`.
+3. Use `/local/hacasa-nova-cb/hacasa-nova-loader.js` wherever the steps below say `/hacsfiles/HaCasa-CB/hacasa-nova-loader.js` (and `/local/hacasa-nova-cb/hacasa-nova.js` for a dashboard resource).
 
 </details>
 
@@ -99,14 +99,14 @@ Add this to `configuration.yaml` and restart Home Assistant:
 ```yaml
 frontend:
   extra_module_url:
-    - /hacsfiles/HaCasa-CB/hacasa-nova.js   # loads the HaCasa logo icon for the sidebar
+    - /hacsfiles/HaCasa-CB/hacasa-nova-loader.js   # loads the HaCasa logo icon for the sidebar
 
 panel_custom:
   - name: hacasa-nova-cb
     url_path: hacasa-cb
     sidebar_title: HaCasa CB
     sidebar_icon: hacasa:logo
-    module_url: /hacsfiles/HaCasa-CB/hacasa-nova.js
+    module_url: /hacsfiles/HaCasa-CB/hacasa-nova-loader.js
 ```
 
 **HaCasa CB** now appears in the sidebar with the HaCasa logo. Open it and the setup wizard starts.

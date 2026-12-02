@@ -95,8 +95,14 @@ That one file is the whole pull request: the build finds every file in `src/lang
 
 Pull requests are welcome.
 
-## Releasing
+## Releasing (HaCasa Nova CB)
 
-1. Bump `version` in `package.json` and add the changes to `CHANGELOG.md`. New languages: add them to [Language](extras.md#language).
-2. `npm run build` and commit `dist/hacasa-nova.js` (pull requests don't touch it, so this is where it catches up).
-3. Tag `vX.Y.Z` and publish a GitHub release with `dist/hacasa-nova.js` attached; HACS picks it up. CI checks that a release tag's `dist/` matches the source.
+Releases are made by the **Release** workflow (`.github/workflows/release.yml`), so nothing is tagged by hand:
+
+1. While working, add a line per change under `## Unreleased` at the top of `CHANGELOG.md` (in the pull request that makes the change). New languages: add them to [Language](extras.md#language).
+2. Merge the pull requests into `main`.
+3. On GitHub: **Actions → Release → Run workflow**, and type the new version, e.g. `3.1.2`.
+
+The workflow sets the version in `package.json`, checks the translations, builds `dist/` (the bundle and `hacasa-nova-loader.js`), renames `## Unreleased` to the version and uses that section as the release notes, then commits, tags `vX.Y.Z` and publishes the release with both files attached. Marketplace (HACS) then offers the update.
+
+Version numbers keep upstream's major.minor and count their own last number: `3.1.1`, `3.1.2` … After merging upstream 3.2, continue with `3.2.x`. Only push this fork's own tags: the local clone also has upstream's tags (from `git fetch upstream`), so never `git push --tags`.

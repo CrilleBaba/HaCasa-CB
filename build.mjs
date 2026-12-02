@@ -75,6 +75,7 @@ const stamp = {
       const v = Date.now().toString(36);
       writeFileSync(`${outdir}/version.json`, JSON.stringify({ v, version, built: new Date().toISOString() }));
       if (outdir === "dist") copyFileSync(`dist/${name}.js`, `dev/build/${name}.js`);
+      if (!dev) copyFileSync("src/loader.js", `${outdir}/${name}-loader.js`);   // fork: cache-busting loader, released next to the bundle
       console.log(`[hacasa-nova] built ${version} v=${v}`);
     });
   },
