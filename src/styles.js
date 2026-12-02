@@ -379,6 +379,17 @@ export const styles = css`
   .card.group .lbl.track i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--v,0%);background:#fff;border-radius:999px;transition:width .3s}
   .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
   .empty{position:absolute;left:var(--pad);bottom:120px;font-size:14px;opacity:.6}
+  /* Room layout (page setting, default for rooms): compact title without the date line, cards as a wrapping grid right under it */
+  .title.compact h1{font-size:clamp(30px,3.2vw,48px);letter-spacing:-1.4px;margin:0 0 4px}
+  .title.compact .ticker{margin-top:4px}
+  @media (min-width:901px){
+    .lay-room{position:absolute;inset:calc(86px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))) 0 0;z-index:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:28px var(--pad) 90px}
+    .lay-room::-webkit-scrollbar{display:none}
+    .lay-room .title{position:static;transform:none;align-items:start}
+    .lay-room .strip.grid{position:static;display:grid;grid-template-columns:repeat(auto-fill,var(--card-w));overflow:visible;margin-top:24px;padding:0}
+    .lay-room .strip.grid::after{display:none}
+    .lay-room .empty{position:static;margin-top:24px}
+  }
 
   /* ===== motion banner ===== */
   .banner{position:absolute;left:0;right:0;bottom:0;padding:17px 20px;text-align:center;font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:700;background:rgba(255,255,255,.1);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;align-items:center;gap:10px;transform:translateY(100%);transition:transform .5s var(--ease);z-index:4}
@@ -825,6 +836,9 @@ export const styles = css`
     .popup.wide{width:calc(100% - 32px);max-width:none}
     .banner{position:absolute;padding:14px}
     .empty{position:static;padding:0 var(--pad) 40px}
+    .lay-room{display:contents}
+    .title.compact{padding-top:calc(76px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));padding-bottom:14px}
+    .title.compact h1{font-size:clamp(28px,8vw,40px);letter-spacing:-1px}
     .page,.settings{position:static;flex:1;min-height:0;overflow:auto;padding-top:calc(88px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));padding-bottom:calc(90px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))}
   }
   @media (min-width:600px) and (max-width:900px){ .strip{grid-template-columns:1fr 1fr 1fr} }

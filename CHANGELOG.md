@@ -2,6 +2,10 @@
 
 HaCasa Nova CB is a fork of [HaCasa Nova](https://github.com/damianeickhoff/HaCasa). Its versions keep upstream's major.minor and count their own last number; the sections from 3.1.0 down are upstream's.
 
+## Unreleased
+
+- **Page layouts.** Page settings has a new *Layout* choice: *Home screen* (big title, cards along the bottom) or *Room* (small title without the date line, cards as a grid right under it). Rooms use *Room* by default, the home page keeps *Home screen*. Edit mode always shows the classic strip.
+
 ## 3.1.1
 
 The first release of HaCasa Nova CB, based on HaCasa Nova 3.1.0.
