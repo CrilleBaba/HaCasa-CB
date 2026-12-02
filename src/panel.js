@@ -523,12 +523,15 @@ class HacasaNova extends LitElement {
     }).filter(Boolean);
   }
 
-  /** rooms grouped by HA floor (floor registry, lowest level first); rooms without a floor go last under "Overig" */
+  /** rooms grouped by HA floor (floor registry, lowest level first); rooms without a floor go last under "Overig".
+   *  config.floors (Settings → Verdiepingen) = the shown floors in their order, "_none" for Overig; a floor left out is
+   *  hidden together with its rooms. Without it every floor shows in level order. */
   get floorGroups() {
     const floors = Object.values(this.hass.floors || {}).sort((a, b) => (a.level ?? 0) - (b.level ?? 0) || a.name.localeCompare(b.name));
-    const groups = floors.map(f => ({ id: f.floor_id, name: f.name, rooms: this.rooms.filter(r => r.floor === f.floor_id) })).filter(g => g.rooms.length);
-    const rest = this.rooms.filter(r => !groups.some(g => g.rooms.includes(r)));
-    return rest.length ? [...groups, { id: "_none", name: t("Overig"), rooms: rest }] : groups;
+    const all = floors.map(f => ({ id: f.floor_id, name: f.name, rooms: this.rooms.filter(r => r.floor === f.floor_id) })).filter(g => g.rooms.length);
+    const rest = this.rooms.filter(r => !all.some(g => g.rooms.includes(r)));
+    if (rest.length) all.push({ id: "_none", name: t("Overig"), rooms: rest });
+    return Array.isArray(this.config.floors) ? this.config.floors.map(id => all.find(g => g.id === id)).filter(Boolean) : all;
   }
   floorOf(room) { return room ? (this.floorGroups.find(g => g.rooms.includes(room))?.id ?? null) : null; }
   /** phones and tablets: glass pill at the bottom (home · rooms · more) plus a detached search button; the rooms tab opens the room sheet (renderLinks) above it */
@@ -553,8 +556,10 @@ class HacasaNova extends LitElement {
     const more = html`<a class=${classMap({ more: true, active: !!isPage })} @click=${() => this.openPopup({ type: "more" })}>${t("Meer")}</a><span class="sep"></span><a class=${classMap({ search: true, active: !!this.searchOpen })} title=${t("Zoeken")} @click=${() => { this.searchOpen = !this.searchOpen; if (!this.searchOpen) this.search = ""; }}><img class="ico" src=${icon("search")} alt=""></a>`;
     const groups = this.config.navMode === "floors" ? this.floorGroups : [];
     const homeLink = nothing;   // (the bar has its own home tab)
+    // fewer than two floors: a plain room list (only the rooms of the shown floors when floors are chosen in Settings)
+    const flat = this.config.navMode === "floors" && Array.isArray(this.config.floors) ? groups.flatMap(g => g.rooms) : this.rooms;
     if (groups.length < 2) return html`<div class="links pill">${homeLink}
-      ${this.rooms.map(r => html`<a class=${classMap({ active: room?.id === r.id })} @click=${() => this.go(r)}>${r.name}</a>`)}${more}</div>`;
+      ${flat.map(r => html`<a class=${classMap({ active: room?.id === r.id })} @click=${() => this.go(r)}>${r.name}</a>`)}${more}</div>`;
     const all = this.drawer && this.config.navExpand;   // mobile menu: every floor open, headers are just headings
     return html`<div class=${classMap({ links: true, pill: true, floors: true, expanded: all })}>${homeLink}
       ${groups.map(g => { const here = g.rooms.includes(room);

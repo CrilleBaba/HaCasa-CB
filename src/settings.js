@@ -1,7 +1,7 @@
 // Settings page: edits a draft of the config and stores it per user with Home Assistant's
 // frontend user-data storage (frontend/set_user_data). config.json stays the base; user data overrides it.
 // The page is split into tabs (left) so each topic stays small.
-import { t, locale, LANGUAGES } from "./i18n.js";
+import { t, tn, locale, LANGUAGES } from "./i18n.js";
 import { html, nothing } from "lit";
 import { domain, slug, VARIANT, DEV, KEY, VERSION } from "./util.js";
 import { QUICK_TYPES, QUICK_DOMAINS, triggerCandidates, selfUpdate } from "./features.js";
@@ -74,6 +74,7 @@ export const TABS = [
   { id: "paginas", label: t("Pagina's"), sub: t("kaarten, volgorde, titels"), icon: "mdi:view-dashboard-edit-outline" },
   { id: "standaard", label: t("Kaartstandaarden"), sub: t("tikken, vasthouden, onderaan per soort kaart"), icon: "mdi:card-bulleted-settings-outline" },
   { id: "kamers", label: t("Kamers"), sub: t("welke en in welke volgorde"), icon: "mdi:floor-plan" },
+  { id: "verdiepingen", label: t("Verdiepingen"), sub: t("welke en in welke volgorde"), icon: "mdi:layers-outline" },
   { id: "startpagina", label: t("Startpagina"), sub: t("sensoren, weer, scènes, media"), icon: "mdi:home-outline" },
   { id: "acties", label: t("Snelle acties"), sub: t("knoppen onder de begroeting"), icon: "mdi:flash-outline" },
   { id: "meldingen", label: t("Bewegen & deurbel"), sub: t("bewegingsbalk, camera-popup"), icon: "mdi:motion-sensor" },
@@ -98,6 +99,16 @@ export function renderSettings(p) {
   const rest = areas.filter(a => !selected.some(s => s.id === a.id)).sort((a, b) => a.name.localeCompare(b.name, locale()));
   const setRooms = list => set("rooms", list.map(a => a.id));
   const move = (i, dir) => { const l = [...selected]; const j = i + dir; if (j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j], l[i]]; setRooms(l); };
+
+  // floors: every HA floor (level order) plus "Overig" (rooms without a floor) when there are any; d.floors = the shown ones in order
+  const floorRooms = id => p.rooms.filter(r => id === "_none" ? !r.floor || !hass.floors?.[r.floor] : r.floor === id);
+  const floorList = [...Object.values(hass.floors || {}).sort((a, b) => (a.level ?? 0) - (b.level ?? 0) || a.name.localeCompare(b.name, locale())).map(f => ({ id: f.floor_id, name: f.name })),
+    ...(floorRooms("_none").length ? [{ id: "_none", name: t("Overig") }] : [])].map(f => ({ ...f, n: floorRooms(f.id).length }));
+  const shownFloors = Array.isArray(d.floors) ? d.floors.map(id => floorList.find(f => f.id === id)).filter(Boolean) : floorList;
+  const hiddenFloors = floorList.filter(f => !shownFloors.includes(f));
+  const setFloors = list => set("floors", list.map(f => f.id));
+  const moveFloor = (i, dir) => { const l = [...shownFloors]; const j = i + dir; if (j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j], l[i]]; setFloors(l); };
+  const floorSub = f => [tn(f.n, "{n} kamer", "{n} kamers"), f.n ? "" : t("niet in het menu zonder kamers")].filter(Boolean).join(" · ");
 
   const waste = d.home?.waste || [], setWaste = (i, k, v) => setHome("waste", waste.map((x, j) => j === i ? { ...x, [k]: v } : x));
   const modes = d.modes || [], setMode = (i, k, v) => set("modes", modes.map((x, j) => j === i ? { ...x, [k]: v } : x));
@@ -151,6 +162,17 @@ export function renderSettings(p) {
         <button title=${t("Verbergen")} @click=${() => setRooms(selected.filter(x => x.id !== a.id))}>×</button></li>`)}
       ${rest.map(a => html`<li><span>${a.name}</span><button title=${t("Tonen")} @click=${() => setRooms([...selected, a])}>+</button></li>`)}
     </ul>`),
+
+    verdiepingen: sec(t("Verdiepingen"), t("{n} zichtbaar · volgorde = navigatie", { n: shownFloors.length }) + " · " + t("een verborgen verdieping verbergt ook haar kamers"), html`
+      ${d.navMode !== "floors" ? html`<div class="hint">${t("Geldt als Navigatie (Algemeen) op per verdieping staat.")}</div>` : nothing}
+      ${floorList.length ? html`<ul class="rooms" data-drag>
+      ${shownFloors.map((f, i) => html`<li class=${p.floorDrag === f.id ? "on drag" : "on"} data-k=${f.id}><span class="grip" title=${t("Sleep om te verplaatsen")} @pointerdown=${ev => dragRows(ev, f.id, order => { p.floorDrag = f.id; setFloors(order.map(id => shownFloors.find(x => x.id === id))); }, order => { p.floorDrag = null; setFloors(order.map(id => shownFloors.find(x => x.id === id))); })}><ha-icon icon="mdi:drag"></ha-icon></span><span>${f.name}<small>${floorSub(f)}</small></span>
+        <button title=${t("Omhoog")} @click=${() => moveFloor(i, -1)}>↑</button><button title=${t("Omlaag")} @click=${() => moveFloor(i, 1)}>↓</button>
+        <button title=${t("Verbergen")} @click=${() => setFloors(shownFloors.filter(x => x.id !== f.id))}>×</button></li>`)}
+      ${hiddenFloors.map(f => html`<li><span>${f.name}<small>${floorSub(f)}</small></span><button title=${t("Tonen")} @click=${() => setFloors([...shownFloors, f])}>+</button></li>`)}
+      </ul>
+      ${Array.isArray(d.floors) ? html`<div class="hint"><button @click=${() => set("floors", undefined)}>${t("Herstel")}</button> ${t("alle verdiepingen, op niveau zoals in Home Assistant")}</div>` : nothing}`
+      : html`<div class="hint">${t("Geen verdiepingen in Home Assistant (Instellingen › Ruimtes).")}</div>`}`),
 
     startpagina: html`
       ${sec(t("Kop"), "", html`
