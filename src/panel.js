@@ -262,6 +262,8 @@ class HacasaNova extends LitElement {
   get homeImage() { return this.config.pages?.home?.image || this.config.homeImage || ""; }
   /* ---------- per-page config: title, image, card order/visibility, ticker lines ---------- */
   pageCfg(key) { return this.config.pages?.[key] || {}; }
+  /** page layout: "home" = big title with the cards along the bottom, "room" = compact title with the cards as a grid right under it (default for rooms) */
+  layoutOf(key) { return this.pageCfg(key).layout || (key === "home" ? "home" : "room"); }
   /** cards in the configured order: keys listed in `order` first, the rest in their default position */
   orderCards(list, order = []) { const pos = k => { const i = order.indexOf(k); return i < 0 ? order.length + list.findIndex(c => c.key === k) : i; }; return [...list].sort((a, b) => pos(a.key) - pos(b.key)); }
   applyPage(key, list) { const pc = this.pageCfg(key), hid = new Set(pc.hidden || []); return this.orderCards(list, pc.order).filter(c => !hid.has(c.key) && !this.condHiddenCard(c.key)); }
@@ -569,13 +571,13 @@ class HacasaNova extends LitElement {
         </div>`; })}${more}</div>`;
   }
 
-  renderTitle(temp, title, sub, items, extra = nothing, pageKey = "home", aside = nothing, hum = null) {
+  renderTitle(temp, title, sub, items, extra = nothing, pageKey = "home", aside = nothing, hum = null, compact = false) {
     const i = items.length ? this.tick % items.length : 0;
     const date = new Date().toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" });
     const eyebrow = [date, temp != null ? tw(t("{t}° binnen", { t: temp.toFixed(1) })) : "", hum != null ? t("{h}% luchtvochtigheid", { h: Math.round(hum) }) : ""].filter(Boolean);
-    return html`<section class=${classMap({ title: true, aside: aside !== nothing, editing: this.editing(pageKey) })} ${pressDir(this, { tap: () => {}, hold: () => canEdit(this) ? this.startEdit(pageKey) : this.openPopup({ type: "page", key: pageKey }) })}>
+    return html`<section class=${classMap({ title: true, compact, aside: aside !== nothing, editing: this.editing(pageKey) })} ${pressDir(this, { tap: () => {}, hold: () => canEdit(this) ? this.startEdit(pageKey) : this.openPopup({ type: "page", key: pageKey }) })}>
       <div class="tl">
-        <div class="temp">${eyebrow.map((x, k) => html`${k ? html`<i class="dt"></i>` : nothing}<span>${x}</span>`)}</div>
+        ${compact ? nothing : html`<div class="temp">${eyebrow.map((x, k) => html`${k ? html`<i class="dt"></i>` : nothing}<span>${x}</span>`)}</div>`}
         <h1>${title}</h1>
         ${sub ? html`<div class="sub">${sub}</div>` : nothing}
         ${items.length ? html`<div class="ticker">
@@ -607,6 +609,19 @@ class HacasaNova extends LitElement {
     </div>`;
   }
 
+  /** title + cards of the home page or a room. Room layout (not while editing): one scrolling block with the cards as a grid under the title */
+  renderBody(key, title, cards, empty) {
+    const editing = this.editing(key);
+    if (this.layoutOf(key) === "room" && !editing) return html`<div class="lay-room">${title}
+      <div class="strip grid">${cards}</div>
+      ${!cards.length ? html`<div class="empty">${empty}</div>` : nothing}</div>`;
+    return html`${title}
+      ${editing ? editTools(this, key) : nothing}
+      <div class="strip" @pointerdown=${this._stripDown} @wheel=${this._stripWheel} @scroll=${this._stripScroll}>${cards}</div>${this.stripFades()}
+      ${!cards.length ? html`<div class="empty">${empty}</div>` : nothing}
+      ${editing ? editBar(this, key) : nothing}`;
+  }
+
   renderHome(h) {
     const items = [];
     if (h.energy.today) items.push({ k: "energy", icon: "mdi:flash-outline", title: t("Energie"), text: t("Vandaag {n} kWh verbruikt", { n: (+h.energy.today.state).toFixed(1) }) + (h.energy.returned ? ", " + t("{n} kWh teruggeleverd", { n: (+h.energy.returned.state).toFixed(1) }) : "") });
@@ -621,11 +636,7 @@ class HacasaNova extends LitElement {
     if (su) items.unshift({ k: "update", icon: "mdi:arrow-up-circle-outline", title: t("HaCasa Nova {v}", { v: String(su.to).replace(/^v/, "") }), text: t("update beschikbaar · tik voor wat er nieuw is"), tap: su.open });
     const editing = this.editing("home"), cards = editing ? [editStrip(this, "home")] : this.applyPage("home", homeCards(this, h)).map(c => c.tpl);
     return html`
-      ${this.renderTitle(h.temp, t(this.pageCfg("home").title || this.config.home?.greeting || "") || greeting(), "", this.tickerOn("home", items), html`${this.renderPills(h)}${quickRow(this)}`, "home", this.renderWx(h.weather), h.hum)}
-      ${editing ? editTools(this, "home") : nothing}
-      <div class="strip" @pointerdown=${this._stripDown} @wheel=${this._stripWheel} @scroll=${this._stripScroll}>${cards}</div>${this.stripFades()}
-      ${!cards.length ? html`<div class="empty">${t("Geen kaarten: wijs entiteiten toe aan ruimtes in Home Assistant.")}</div>` : nothing}
-      ${editing ? editBar(this, "home") : nothing}
+      ${this.renderBody("home", this.renderTitle(h.temp, t(this.pageCfg("home").title || this.config.home?.greeting || "") || greeting(), "", this.tickerOn("home", items), html`${this.renderPills(h)}${quickRow(this)}`, "home", this.renderWx(h.weather), h.hum, this.layoutOf("home") === "room" && !editing), cards, t("Geen kaarten: wijs entiteiten toe aan ruimtes in Home Assistant."))}
       <div class=${classMap({ banner: true, show: h.motion.length > 0 && !editing })}><img class="ico" src=${icon("motion")} alt="">${t("Beweging in {rooms}", { rooms: h.motion.map(r => inText(r.name)).join(", ") })}</div>`;
   }
 
@@ -707,11 +718,7 @@ class HacasaNova extends LitElement {
     if (r.motion) items.push({ k: "motion", icon: "mdi:motion-sensor", title: t("Beweging"), text: r.motionOn ? t("Nu") : relTime(r.motion.last_changed) });
     const editing = this.editing(r.id), cards = editing ? [editStrip(this, r.id)] : this.applyPage(r.id, this.roomCards(r)).map(c => c.tpl);
     return html`
-      ${this.renderTitle(r.temp, r.name, "", this.tickerOn(r.id, items), this.renderPills(null, r.id), r.id, nothing, r.hum)}
-      ${editing ? editTools(this, r.id) : nothing}
-      <div class="strip" @pointerdown=${this._stripDown} @wheel=${this._stripWheel} @scroll=${this._stripScroll}>${cards}</div>${this.stripFades()}
-      ${!cards.length ? html`<div class="empty">${t("Geen apparaten in deze ruimte.")}</div>` : nothing}
-      ${editing ? editBar(this, r.id) : nothing}
+      ${this.renderBody(r.id, this.renderTitle(r.temp, r.name, "", this.tickerOn(r.id, items), this.renderPills(null, r.id), r.id, nothing, r.hum, this.layoutOf(r.id) === "room" && !editing), cards, t("Geen apparaten in deze ruimte."))}
       <div class=${classMap({ banner: true, show: r.motionOn && !editing })}><img class="ico" src=${icon("motion")} alt="">${t("Beweging in de {room}", { room: inText(r.name) })}</div>`;
   }
 }
