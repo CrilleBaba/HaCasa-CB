@@ -473,4 +473,6 @@ export default {
   "Geen onbereikbare apparaten, lege batterijen of updates": "No unreachable devices, empty batteries or updates",
   "In deze ruimte": "In this room",
   "De entiteit hoort al bij deze ruimte; de kaart komt erbij.": "The entity already belongs to this room; the card is added.",
+  // Settings → Verdiepingen (fork: HaCasa CB)
+  "Verdiepingen": "Floors", "{n} kamer": "{n} room", "{n} kamers": "{n} rooms", "niet in het menu zonder kamers": "not in the menu without rooms", "een verborgen verdieping verbergt ook haar kamers": "a hidden floor hides its rooms too", "Geldt als Navigatie (Algemeen) op per verdieping staat.": "Applies when Navigation (General) is set to per floor.", "alle verdiepingen, op niveau zoals in Home Assistant": "all floors, by level as in Home Assistant", "Geen verdiepingen in Home Assistant (Instellingen › Ruimtes).": "No floors in Home Assistant (Settings › Areas).",
 };

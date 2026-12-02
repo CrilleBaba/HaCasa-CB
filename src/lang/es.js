@@ -222,4 +222,6 @@ export default {
   "Afgelopen {n} uur": "Últimas {n} horas",
   "Afgelopen {n} dagen": "Últimos {n} días",
   "Gemiddeld": "Promedio",
+  // Settings → Verdiepingen (fork: HaCasa CB)
+  "Verdiepingen": "Plantas", "{n} kamer": "{n} habitación", "{n} kamers": "{n} habitaciones", "niet in het menu zonder kamers": "no aparece en el menú sin habitaciones", "een verborgen verdieping verbergt ook haar kamers": "una planta oculta también oculta sus habitaciones", "Geldt als Navigatie (Algemeen) op per verdieping staat.": "Se aplica cuando Navegación (General) está en por planta.", "alle verdiepingen, op niveau zoals in Home Assistant": "todas las plantas, por nivel como en Home Assistant", "Geen verdiepingen in Home Assistant (Instellingen › Ruimtes).": "No hay plantas en Home Assistant (Ajustes › Áreas).",
 };
