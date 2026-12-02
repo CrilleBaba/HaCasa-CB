@@ -1,5 +1,15 @@
 # Changelog
 
+HaCasa Nova CB is a fork of [HaCasa Nova](https://github.com/damianeickhoff/HaCasa). Its versions keep upstream's major.minor and count their own last number; the sections from 3.1.0 down are upstream's.
+
+## Unreleased
+
+The first release of HaCasa Nova CB, based on HaCasa Nova 3.1.0.
+
+- **Installs next to HaCasa Nova.** Its own names everywhere (Marketplace entry *HaCasa Nova CB*, folder `/hacsfiles/HaCasa-CB/`, panel `hacasa-nova-cb`, card `custom:hacasa-nova-cb-card`) and its own settings, copied once from HaCasa Nova the first time it opens. Update notices come from this fork's releases.
+- **Settings → Floors.** Choose which floors the per-floor navigation shows and in which order, like Settings → Rooms: drag or ↑/↓ to reorder, × to hide, + to show. *Other* (rooms without a floor) is a row of its own. A hidden floor hides its rooms from the menu too.
+- **Versions and a loader.** Releases make Marketplace show a version and offer updates. Point `configuration.yaml` at the new `hacasa-nova-loader.js` (see Installation) and browsers pick up every update after a reload: no more `?v=` to raise.
+
 ## 3.1.0
 
 Everything from the six betas below, plus these changes since beta.6:
