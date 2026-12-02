@@ -2,7 +2,7 @@
 
 HaCasa Nova CB is a fork of [HaCasa Nova](https://github.com/damianeickhoff/HaCasa). Its versions keep upstream's major.minor and count their own last number; the sections from 3.1.0 down are upstream's.
 
-## Unreleased
+## 3.1.3
 
 - **Car card: a button can start charging.** *Charging on/off* also accepts a `button` or `input_button` (for example a charger's *Authorize charging*); the card presses it. A button has no on/off state, so the card always offers *Charge* for it.
 
