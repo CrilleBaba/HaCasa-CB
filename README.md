@@ -1,23 +1,23 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/damianeickhoff/HaCasa/main/docs/assets/header.webp" alt="HaCasa Nova: a modern, room-first panel for your Home Assistant" width="100%">
+<img src="https://raw.githubusercontent.com/CrilleBaba/HaCasa-CB/main/docs/assets/header.webp" alt="HaCasa Nova: a modern, room-first panel for your Home Assistant" width="100%">
 
 **The HaCasa reboot.** A room-first Home Assistant panel, built on the [Homio](https://github.com/iamtherufus/Homio) design by [iamtherufus](https://github.com/iamtherufus).
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5?style=flat-square)](https://hacs.xyz/docs/faq/custom_repositories/)
-[![Release](https://img.shields.io/github/v/release/damianeickhoff/HaCasa?style=flat-square&label=release)](https://github.com/damianeickhoff/HaCasa/releases)
+[![Release](https://img.shields.io/github/v/release/CrilleBaba/HaCasa-CB?style=flat-square&label=release)](https://github.com/CrilleBaba/HaCasa-CB/releases)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.4%2B-18BCF2?style=flat-square)](https://www.home-assistant.io/)
-[![License](https://img.shields.io/github/license/damianeickhoff/HaCasa?style=flat-square)](https://github.com/damianeickhoff/HaCasa/blob/main/LICENSE)
+[![License](https://img.shields.io/github/license/CrilleBaba/HaCasa-CB?style=flat-square)](https://github.com/CrilleBaba/HaCasa-CB/blob/main/LICENSE)
 [![Discord](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2F2Xgtqm8Xmw%3Fwith_counts%3Dtrue&query=%24.approximate_member_count&suffix=%20members&label=Discord&logo=discord&logoColor=white&color=5865F2&style=flat-square)](https://discord.gg/2Xgtqm8Xmw)
 
-[Documentation](https://damianeickhoff.github.io/HaCasa/) · [Demo video](https://damianeickhoff.github.io/HaCasa/#demo) · [Install](#install) · [Discussions](https://github.com/damianeickhoff/HaCasa/discussions) · [Discord](https://discord.gg/2Xgtqm8Xmw) · [Screenshots](#screenshots) · [HaCasa v2 (legacy)](https://github.com/damianeickhoff/HaCasa/tree/legacy)
+[Documentation](https://crillebaba.github.io/HaCasa-CB/) · [Demo video](https://crillebaba.github.io/HaCasa-CB/#demo) · [Install](#install) · [Discussions](https://github.com/damianeickhoff/HaCasa/discussions) · [Discord](https://discord.gg/2Xgtqm8Xmw) · [Screenshots](#screenshots) · [HaCasa v2 (legacy)](https://github.com/damianeickhoff/HaCasa/tree/legacy)
 
 </div>
 
 <details>
 <summary><b>▶ Watch the 40-second demo</b></summary>
 <br>
-<a href="https://damianeickhoff.github.io/HaCasa/#demo"><img src="https://raw.githubusercontent.com/damianeickhoff/HaCasa/main/docs/assets/demo/poster-play.webp" alt="HaCasa Nova: watch the 40-second demo" width="100%"></a>
+<a href="https://crillebaba.github.io/HaCasa-CB/#demo"><img src="https://raw.githubusercontent.com/CrilleBaba/HaCasa-CB/main/docs/assets/demo/poster-play.webp" alt="HaCasa Nova: watch the 40-second demo" width="100%"></a>
 </details>
 
 > ⚠️ **HaCasa Nova is a work in progress and needs testing.** This first release has only been run on a handful of homes, so expect rough edges: things may break or change between versions. Try it next to your current dashboard rather than replacing it, and please [report what you run into](https://github.com/damianeickhoff/HaCasa/issues/new/choose). Known issues are tracked in [#158](https://github.com/damianeickhoff/HaCasa/issues/158).
@@ -45,31 +45,31 @@ The look comes from [Homio](https://github.com/iamtherufus/Homio) by iamtherufus
 | **Attention** | Unavailable devices, low batteries, pending updates and persistent notifications in one place, with one-tap install for updates. |
 | **Popups** | Every card opens a detailed popup: brightness, colour and colour temperature, climate modes, media volume, history of the last 24 hours, and a shortcut to Home Assistant's own dialog. |
 | **Per-card settings** | Name, icon, tap and hold behaviour, bottom line, custom action buttons and template overrides per card, plus defaults per card type. |
-| **Extras** | Search, presence pill, alarm keypad, doorbell camera popup, light scene presets per room, guest and vacation modes, idle screen, [several languages](https://damianeickhoff.github.io/HaCasa/extras/#language). |
+| **Extras** | Search, presence pill, alarm keypad, doorbell camera popup, light scene presets per room, guest and vacation modes, idle screen, [several languages](https://crillebaba.github.io/HaCasa-CB/extras/#language). |
 | **Phone and tablet** | Built for wall tablets and phones alike: the strip becomes a two-column grid on phones. |
 
 ## Screenshots
 
 <table>
   <tr>
-    <td width="50%"><img src="https://raw.githubusercontent.com/damianeickhoff/HaCasa/main/docs/assets/screenshots/room.png" alt="Room page"><br><sub><b>Room page</b> · photo, climate and a strip of cards</sub></td>
-    <td width="50%"><img src="https://raw.githubusercontent.com/damianeickhoff/HaCasa/main/docs/assets/screenshots/kitchen.png" alt="Kitchen"><br><sub><b>Appliances and plugs</b> · power strips, dishwasher programme and progress</sub></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/CrilleBaba/HaCasa-CB/main/docs/assets/screenshots/room.png" alt="Room page"><br><sub><b>Room page</b> · photo, climate and a strip of cards</sub></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/CrilleBaba/HaCasa-CB/main/docs/assets/screenshots/kitchen.png" alt="Kitchen"><br><sub><b>Appliances and plugs</b> · power strips, dishwasher programme and progress</sub></td>
   </tr>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/damianeickhoff/HaCasa/main/docs/assets/screenshots/popup-light.png" alt="Light popup"><br><sub><b>Light popup</b> · brightness, colour and colour temperature</sub></td>
-    <td><img src="https://raw.githubusercontent.com/damianeickhoff/HaCasa/main/docs/assets/screenshots/popup-climate.png" alt="Climate popup"><br><sub><b>Climate popup</b> · target, modes, presets, every room's temperature</sub></td>
+    <td><img src="https://raw.githubusercontent.com/CrilleBaba/HaCasa-CB/main/docs/assets/screenshots/popup-light.png" alt="Light popup"><br><sub><b>Light popup</b> · brightness, colour and colour temperature</sub></td>
+    <td><img src="https://raw.githubusercontent.com/CrilleBaba/HaCasa-CB/main/docs/assets/screenshots/popup-climate.png" alt="Climate popup"><br><sub><b>Climate popup</b> · target, modes, presets, every room's temperature</sub></td>
   </tr>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/damianeickhoff/HaCasa/main/docs/assets/screenshots/sensors.png" alt="Sensors page"><br><sub><b>Sensors</b> · attention first, then every room</sub></td>
-    <td><img src="https://raw.githubusercontent.com/damianeickhoff/HaCasa/main/docs/assets/screenshots/energy.png" alt="Energy page"><br><sub><b>Energy</b> · now, today per hour, biggest consumers</sub></td>
+    <td><img src="https://raw.githubusercontent.com/CrilleBaba/HaCasa-CB/main/docs/assets/screenshots/sensors.png" alt="Sensors page"><br><sub><b>Sensors</b> · attention first, then every room</sub></td>
+    <td><img src="https://raw.githubusercontent.com/CrilleBaba/HaCasa-CB/main/docs/assets/screenshots/energy.png" alt="Energy page"><br><sub><b>Energy</b> · now, today per hour, biggest consumers</sub></td>
   </tr>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/damianeickhoff/HaCasa/main/docs/assets/screenshots/settings.png" alt="Settings"><br><sub><b>Settings</b> · everything in the panel, stored per user</sub></td>
-    <td><img src="https://raw.githubusercontent.com/damianeickhoff/HaCasa/main/docs/assets/screenshots/wizard.png" alt="Setup wizard"><br><sub><b>First run</b> · a four-step setup</sub></td>
+    <td><img src="https://raw.githubusercontent.com/CrilleBaba/HaCasa-CB/main/docs/assets/screenshots/settings.png" alt="Settings"><br><sub><b>Settings</b> · everything in the panel, stored per user</sub></td>
+    <td><img src="https://raw.githubusercontent.com/CrilleBaba/HaCasa-CB/main/docs/assets/screenshots/wizard.png" alt="Setup wizard"><br><sub><b>First run</b> · a four-step setup</sub></td>
   </tr>
 </table>
 
-<img src="https://raw.githubusercontent.com/damianeickhoff/HaCasa/main/docs/assets/screenshots/phones.png" alt="HaCasa Nova on phones" width="100%">
+<img src="https://raw.githubusercontent.com/CrilleBaba/HaCasa-CB/main/docs/assets/screenshots/phones.png" alt="HaCasa Nova on phones" width="100%">
 
 ## Install
 
@@ -79,16 +79,16 @@ You need Home Assistant **2024.4 or newer**. HaCasa Nova can run as its own side
 
 1. Open **HACS** in Home Assistant.
 2. Open the menu (⋮, top right) and choose **Custom repositories**.
-3. Add `https://github.com/damianeickhoff/HaCasa` with type **Dashboard**.
+3. Add `https://github.com/CrilleBaba/HaCasa-CB` with type **Dashboard**.
 4. Search for **HaCasa Nova**, open it and choose **Download**.
 5. Reload your browser when HACS asks.
 
 <details>
 <summary>Manual download (without HACS)</summary>
 
-1. Download `hacasa-nova.js` from the [latest release](https://github.com/damianeickhoff/HaCasa/releases/latest).
-2. Copy it to `/config/www/hacasa-nova/hacasa-nova.js`.
-3. Use `/local/hacasa-nova/hacasa-nova.js` wherever the steps below say `/hacsfiles/HaCasa/hacasa-nova.js`.
+1. Download `hacasa-nova.js` from the [latest release](https://github.com/CrilleBaba/HaCasa-CB/releases/latest).
+2. Copy it to `/config/www/hacasa-nova-cb/hacasa-nova.js`.
+3. Use `/local/hacasa-nova-cb/hacasa-nova.js` wherever the steps below say `/hacsfiles/HaCasa-CB/hacasa-nova.js`.
 
 </details>
 
@@ -99,17 +99,17 @@ Add this to `configuration.yaml` and restart Home Assistant:
 ```yaml
 frontend:
   extra_module_url:
-    - /hacsfiles/HaCasa/hacasa-nova.js   # loads the HaCasa logo icon for the sidebar
+    - /hacsfiles/HaCasa-CB/hacasa-nova.js   # loads the HaCasa logo icon for the sidebar
 
 panel_custom:
-  - name: hacasa-nova
-    url_path: hacasa
-    sidebar_title: HaCasa
+  - name: hacasa-nova-cb
+    url_path: hacasa-cb
+    sidebar_title: HaCasa CB
     sidebar_icon: hacasa:logo
-    module_url: /hacsfiles/HaCasa/hacasa-nova.js
+    module_url: /hacsfiles/HaCasa-CB/hacasa-nova.js
 ```
 
-**HaCasa** now appears in the sidebar with the HaCasa logo. Open it and the setup wizard starts.
+**HaCasa CB** now appears in the sidebar with the HaCasa logo. Open it and the setup wizard starts.
 
 > 💡 Already have a `frontend:` section (for themes, for example)? Add `extra_module_url` to it instead of adding a second one. Without `extra_module_url` the panel still works; use `sidebar_icon: mdi:home-outline` then, because the logo icon only loads once the panel has been opened.
 
@@ -124,7 +124,7 @@ HACS registers the file as a dashboard resource for you. Then:
 3. Add a card of type **HaCasa Nova** (or paste the YAML below).
 
 ```yaml
-type: custom:hacasa-nova-card
+type: custom:hacasa-nova-cb-card
 ```
 
 Inside a card the rooms are routed through the URL hash (`#/kitchen`), so the dashboard URL itself never changes.
@@ -135,17 +135,17 @@ Put a photo per room in `/config/www/images/rooms/`, named after the area: `Livi
 
 That's it. Everything else lives in the panel: **More → HaCasa settings**.
 
-> 💡 **For the best experience**, make HaCasa Nova your start page and hide Home Assistant's sidebar. Both are one click per user; see [Best experience](https://damianeickhoff.github.io/HaCasa/best-experience/) in the docs, which also has tips for wall tablets.
+> 💡 **For the best experience**, make HaCasa Nova your start page and hide Home Assistant's sidebar. Both are one click per user; see [Best experience](https://crillebaba.github.io/HaCasa-CB/best-experience/) in the docs, which also has tips for wall tablets.
 
 ## Documentation
 
-The full guide is at **[damianeickhoff.github.io/HaCasa](https://damianeickhoff.github.io/HaCasa/)**: installation, the setup wizard, every card and its settings, the built-in pages, the optional theme for the rest of Home Assistant, and troubleshooting.
+The full guide is at **[crillebaba.github.io/HaCasa-CB](https://crillebaba.github.io/HaCasa-CB/)**: installation, the setup wizard, every card and its settings, the built-in pages, the optional theme for the rest of Home Assistant, and troubleshooting.
 
 ## Good to know
 
 - **Admin features.** Template cards and your own ticker lines use Home Assistant's template renderer, installing updates calls `update.install`, and the System page asks the Supervisor for host info. These need an administrator account; for other users those parts stay empty.
 - **Fonts.** The panel uses [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk) from Google Fonts. Without internet access it falls back to the system font.
-- **Languages.** Follows your Home Assistant language; see the [list of languages](https://damianeickhoff.github.io/HaCasa/extras/#language). Other languages fall back to English. Translations are welcome: each language is one file in [`src/lang/`](https://github.com/damianeickhoff/HaCasa/tree/main/src/lang), see [CONTRIBUTING](https://github.com/damianeickhoff/HaCasa/blob/main/CONTRIBUTING.md#translations).
+- **Languages.** Follows your Home Assistant language; see the [list of languages](https://crillebaba.github.io/HaCasa-CB/extras/#language). Other languages fall back to English. Translations are welcome: each language is one file in [`src/lang/`](https://github.com/CrilleBaba/HaCasa-CB/tree/main/src/lang), see [CONTRIBUTING](https://github.com/CrilleBaba/HaCasa-CB/blob/main/CONTRIBUTING.md#translations).
 
 ## Community
 
@@ -154,7 +154,7 @@ The full guide is at **[damianeickhoff.github.io/HaCasa](https://damianeickhoff.
 - **Show your setup:** [Discussions → Show and tell](https://github.com/damianeickhoff/HaCasa/discussions/categories/show-and-tell)
 - **Ideas:** [Discussions → Ideas](https://github.com/damianeickhoff/HaCasa/discussions/categories/ideas)
 - **Bugs:** [open an issue](https://github.com/damianeickhoff/HaCasa/issues/new/choose); known issues are in [#158](https://github.com/damianeickhoff/HaCasa/issues/158)
-- **Want to help?** See [CONTRIBUTING.md](https://github.com/damianeickhoff/HaCasa/blob/main/CONTRIBUTING.md)
+- **Want to help?** See [CONTRIBUTING.md](https://github.com/CrilleBaba/HaCasa-CB/blob/main/CONTRIBUTING.md)
 
 ## HaCasa v2 (legacy)
 
@@ -170,7 +170,7 @@ npx http-server .. -p 8097 -c-1
 npm run deploy:dev       # a dev panel in your own Home Assistant, next to the HACS one
 ```
 
-`dev/index.html` runs the panel outside Home Assistant against a mock home (`dev/mock-hass.js`); add `?lang=nl` for Dutch. `dev/card.html?fresh` shows the card wrapper with the first-run wizard. Icons are drawn by `dev/make-icons.mjs` and inlined into the bundle by `build.mjs`. See the [development guide](https://damianeickhoff.github.io/HaCasa/development/) for more.
+`dev/index.html` runs the panel outside Home Assistant against a mock home (`dev/mock-hass.js`); add `?lang=nl` for Dutch. `dev/card.html?fresh` shows the card wrapper with the first-run wizard. Icons are drawn by `dev/make-icons.mjs` and inlined into the bundle by `build.mjs`. See the [development guide](https://crillebaba.github.io/HaCasa-CB/development/) for more.
 
 ## Credits
 
@@ -182,4 +182,4 @@ npm run deploy:dev       # a dev panel in your own Home Assistant, next to the H
 
 ## License
 
-[MIT](https://github.com/damianeickhoff/HaCasa/blob/main/LICENSE). The Homio design credit and the license notices of what is bundled are in [NOTICE.md](https://github.com/damianeickhoff/HaCasa/blob/main/NOTICE.md).
+[MIT](https://github.com/CrilleBaba/HaCasa-CB/blob/main/LICENSE). The Homio design credit and the license notices of what is bundled are in [NOTICE.md](https://github.com/CrilleBaba/HaCasa-CB/blob/main/NOTICE.md).

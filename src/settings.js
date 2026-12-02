@@ -3,7 +3,7 @@
 // The page is split into tabs (left) so each topic stays small.
 import { t, locale, LANGUAGES } from "./i18n.js";
 import { html, nothing } from "lit";
-import { domain, slug, SUFFIX, VERSION } from "./util.js";
+import { domain, slug, VARIANT, DEV, KEY, VERSION } from "./util.js";
 import { QUICK_TYPES, QUICK_DOMAINS, triggerCandidates, selfUpdate } from "./features.js";
 import { PAGES } from "./pages.js";
 import { defaultsGrid } from "./defaults.js";
@@ -11,10 +11,11 @@ import { dragRows } from "./drag.js";
 import { iconInput } from "./iconpicker.js";
 import { solarSettings } from "./cards2.js";
 
-export const USER_DATA_KEY = "hacasa_nova" + (SUFFIX ? "_dev" : "");
+export const USER_DATA_KEY = KEY + (DEV ? "_dev" : "");
 
-// carried over once when the key is empty: pre-release names, or (dev build) a copy of the real settings
-const OLD_USER_DATA_KEYS = SUFFIX ? ["hacasa_nova"] : ["kamer_panel", "homio_panel"];
+// carried over once when the key is empty: pre-release names, (dev build) a copy of the real settings, or
+// (fork build) a copy of upstream HaCasa Nova's settings, after which the two are stored apart
+const OLD_USER_DATA_KEYS = DEV ? [...new Set([KEY, "hacasa_nova"])] : VARIANT ? ["hacasa_nova"] : ["kamer_panel", "homio_panel"];
 /** null = nothing stored yet. Throws when Home Assistant could not be asked (connection lost, HA starting):
  *  that must never look like an empty store, or the wizard opens and saving it wipes the real settings (#172) */
 export async function loadUserConfig(hass) {

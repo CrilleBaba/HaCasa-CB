@@ -4,9 +4,14 @@ import ICONS from "hcn:icons";                                 // icons/*.svg as
 export const BASE = new URL("./", import.meta.url);           // dist/ folder URL at runtime
 export const icon = name => ICONS[name] || ICONS.sparkles;
 export const ICON_NAMES = Object.keys(ICONS);
-// "" for the release build, "-dev" for `npm run build:dev`, so a dev copy can run next to the HACS install
+// VARIANT = this fork's own names ("-cb", set in build.mjs), so it runs next to upstream HaCasa Nova; DEV = `npm run build:dev`.
+// SUFFIX = VARIANT + "-dev" for the dev build, so a dev copy can run next to the HACS install.
+export const VARIANT = typeof __VARIANT__ === "string" ? __VARIANT__ : "";
+export const LABEL = typeof __LABEL__ === "string" ? __LABEL__ : "";
+export const DEV = typeof __DEV__ === "boolean" ? __DEV__ : false;
 export const SUFFIX = typeof __SUFFIX__ === "string" ? __SUFFIX__ : "";
 export const TAG = "hacasa-nova" + SUFFIX;                    // custom element name of the panel
+export const KEY = ("hacasa_nova" + VARIANT).replace(/-/g, "_");   // settings key and HACS update entity name ("hacasa_nova_cb")
 export const VERSION = typeof __VERSION__ === "string" ? __VERSION__ : "dev";
 
 export const slug = s => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")

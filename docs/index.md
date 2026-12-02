@@ -11,7 +11,7 @@ hide:
 
 <p class="tag">The HaCasa reboot. A room-first Home Assistant panel, built on the <a href="https://github.com/iamtherufus/Homio">Homio</a> design by iamtherufus.</p>
 
-[Install it](installation.md){ .md-button .md-button--primary } [View on GitHub](https://github.com/damianeickhoff/HaCasa){ .md-button }
+[Install it](installation.md){ .md-button .md-button--primary } [View on GitHub](https://github.com/CrilleBaba/HaCasa-CB){ .md-button }
 
 </div>
 

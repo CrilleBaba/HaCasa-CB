@@ -18,7 +18,7 @@ npx http-server .. -p 8097 -c-1
 npm run deploy:dev       # a dev panel in your own Home Assistant, next to the HACS one
 ```
 
-`dev/index.html` runs the panel against a mock home; add `?lang=nl` for Dutch. More in the [development guide](https://damianeickhoff.github.io/HaCasa/development/).
+`dev/index.html` runs the panel against a mock home; add `?lang=nl` for Dutch. More in the [development guide](https://crillebaba.github.io/HaCasa-CB/development/).
 
 ## Pull requests
 

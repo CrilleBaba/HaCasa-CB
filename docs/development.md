@@ -3,7 +3,7 @@
 HaCasa Nova is written with [Lit](https://lit.dev) and bundled with [esbuild](https://esbuild.github.io) into one file.
 
 ```bash
-git clone https://github.com/damianeickhoff/HaCasa.git
+git clone https://github.com/CrilleBaba/HaCasa-CB.git
 cd HaCasa
 npm install
 npm run watch            # rebuilds dev/build/hacasa-nova.js on every change
@@ -33,7 +33,7 @@ Room photos are looked up under `/images/rooms/` of the served folder; without t
 
 ## Inside Home Assistant: a dev panel next to the real one
 
-`npm run build:dev` builds a variant that registers its own names (`<hacasa-nova-dev>`, `custom:hacasa-nova-dev-card`) and keeps its own settings (copied once from your real ones). It runs side by side with the version installed through HACS, so the household keeps the stable one while you experiment.
+`npm run build:dev` builds a variant that registers its own names (`<hacasa-nova-cb-dev>`, `custom:hacasa-nova-cb-dev-card`) and keeps its own settings (copied once from your real ones). It runs side by side with the version installed through HACS, so the household keeps the stable one while you experiment.
 
 1. Tell the deploy script where your Home Assistant `www` folder is, in `deploy.local.json` (git-ignored):
 
@@ -47,7 +47,7 @@ Room photos are looked up under `/images/rooms/` of the served folder; without t
 
     ```yaml
     panel_custom:
-      - name: hacasa-nova-dev
+      - name: hacasa-nova-cb-dev
         url_path: hacasa-dev
         sidebar_title: HaCasa dev
         sidebar_icon: mdi:flask-outline
@@ -64,7 +64,7 @@ Releases go the normal way (see [Releasing](#releasing)), and you update your ow
 ```
 src/
   panel.js      <hacasa-nova> element: navigation, header, strip, routing, popups
-  card.js       <hacasa-nova-card> wrapper for dashboards
+  card.js       <hacasa-nova-cb-card> wrapper for dashboards
   model.js      registries and states → rooms and the home model
   cards.js      card renderers and tap/hold behaviour
   popups.js     popups, the setup wizard and the card settings form

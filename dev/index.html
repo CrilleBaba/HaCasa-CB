@@ -22,8 +22,9 @@
   }
   import { makeHass } from "./mock-hass.js";
   await import("./build/hacasa-nova.js?v=" + Date.now()); // npm run dev, watch or build
+  const TAG = window.customCards.find(c => c.type.startsWith("hacasa-nova")).type.replace(/-card$/, "");   // fork: the build names the element (hacasa-nova-cb)
 
-  const el = document.createElement("hacasa-nova");
+  const el = document.createElement(TAG);
   // dev config: images are served from the www root by http-server, not /local
   // dev config: photos come from /images/rooms/ under the served folder (not part of the repo; rooms without one get a gradient)
   const img = n => `/images/rooms/${n}.png`;
@@ -57,7 +58,7 @@
   if (q.has("shot")) {
     el.fileConfig.hintSeen = true;
     // animations jump to their end state, so a capture never lands mid-fade
-    customElements.whenDefined("hacasa-nova").then(() => el.updateComplete).then(() => {
+    customElements.whenDefined(TAG).then(() => el.updateComplete).then(() => {
       const st = document.createElement("style");
       st.textContent = "*:not(.sky *, .wxi *),*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important}";   // the weather sky and icons keep moving: their end state is empty
       el.shadowRoot.append(st);
