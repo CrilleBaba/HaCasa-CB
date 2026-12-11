@@ -43,9 +43,14 @@ export function renderPage(p, key) {
 const kpi = ({ icon, svg, em = "", v, unit = "", n = "", on = false, bar = null, spark: sp = null, tap = null }) => html`<div class=${classMap({ kpi: true, on })} @click=${tap}>
   <div class="top">${ico(icon, svg)}${em ? html`<em>${em}</em>` : nothing}</div><div class="v">${v}${unit ? html`<small>${unit}</small>` : nothing}</div><div class="n">${n}</div>
   ${bar != null ? html`<div class="bar"><i style="--v:${Math.max(0, Math.min(100, bar))}%"></i></div>` : nothing}${sp && sp.length > 1 ? html`<div class="spk">${spark(sp, 70, 26)}</div>` : nothing}</div>`;
-const srow = ({ icon, svg, raw = false, name: n, sub = "", tr = nothing, val = null, unit = "", pill = null, toggle = null, on = false, dim = false, err = false, tap = null }) => html`<div class=${classMap({ srow: true, on, dim, err })} @click=${tap}>
+const srow = ({ icon, svg, raw = false, name: n, sub = "", tr = nothing, val = null, unit = "", pill = null, toggle = null, on = false, dim = false, err = false, tap = null, prog = null }) => html`<div class=${classMap({ srow: true, on, dim, err })} @click=${tap}>
   ${raw ? anyIco(icon) : ico(icon, svg)}<div class="nm">${n}${sub ? html`<small>${sub}</small>` : nothing}</div>${tr}
-  ${toggle ? html`<span class="tog" @click=${ev => { ev.stopPropagation(); toggle(); }}></span>` : pill != null ? html`<span class="st">${pill}</span>` : html`<div class=${classMap({ val: true, dim })}>${val}${unit ? html`<small>${unit}</small>` : nothing}</div>`}</div>`;
+  ${toggle ? html`<span class="tog" @click=${ev => { ev.stopPropagation(); toggle(); }}></span>` : pill != null ? html`<span class="st">${pill}</span>` : html`<div class=${classMap({ val: true, dim })}>${val}${unit ? html`<small>${unit}</small>` : nothing}</div>`}
+  ${prog != null ? html`<i class=${classMap({ prog: true, ind: prog === true })}><b style=${prog === true ? "" : `width:${prog}%`}></b></i>` : nothing}</div>`;
+/** a pending update: the device name first (the update's own title second), a progress bar under the row while it installs */
+const updRow = (p, u) => srow({ icon: u.kind === t("Firmware") ? "mdi:chip" : "mdi:update", svg: "update", name: u.device || u.title,
+  sub: [u.device && u.device !== u.title ? u.title : null, `${u.from || "?"} → ${u.to || "?"}`, !u.busy && u.canInstall ? t("tik = installeren") : null].filter(Boolean).join(" · "),
+  pill: u.busy ? (u.pct != null ? `${u.pct}%` : t("Installeert")) : t("Update"), on: true, prog: u.busy ? (u.pct ?? true) : null, tap: () => u.busy ? p.moreInfo(u.id) : installUpdate(p, u) });
 const sblock = (title, rows, meta = "") => rows.length ? html`<div class="sblk"><h3>${title}${meta ? html`<b>${meta}</b>` : nothing}</h3>${rows}</div>` : nothing;
 const pillbar = (list, cur, set) => html`<div class="ppills">${list.map(([k, l, icon, svg, n]) => html`<button class=${classMap({ on: cur === k })} @click=${() => set(k)}>${ico(icon, svg)}${n != null ? `${n} ${l}` : l}</button>`)}</div>`;
 const hbars = (rows, max, cls = "") => html`<div class="hbars">${rows.map(r => html`<i class=${classMap({ now: r.t.getHours() === new Date().getHours(), [cls]: !!cls })} style="height:${Math.max(3, (r.v || 0) / (max || 1) * 100)}%" title="${r.t.getHours()}:00 · ${(r.v || 0).toFixed(2)}"></i>`)}</div>`;
@@ -139,7 +144,7 @@ function system(p) {
   ].filter(Boolean);
   const hostRows = [
     host ? srow({ icon: "mdi:server", svg: "server", name: host.hostname || t("Host"), sub: [host.operating_system, host.kernel].filter(Boolean).join(" · "), pill: "OK", tap: () => p.goPath("/config/hardware") }) : null,
-    ...updates.map(u => srow({ icon: u.kind === t("Firmware") ? "mdi:chip" : "mdi:update", svg: "update", name: u.title, sub: `${u.busy ? t("Bezig…") : `${u.from || "?"} → ${u.to || "?"}`}${u.canInstall ? " · " + t("tik = installeren") : ""}`, pill: t("Update"), on: true, tap: () => installUpdate(p, u) })),
+    ...updates.map(u => updRow(p, u)),
   ].filter(Boolean);
   return { sub: tn(new Set([...cpu, ...mem, ...disk, ...net].map(s => s.entity_id)).size, "{n} sensor", "{n} sensoren") + " · " + tn(updates.length, "{n} update", "{n} updates"),
     body: html`
@@ -148,7 +153,7 @@ function system(p) {
       ${!p.hass.user?.is_admin ? html`<div class="hint" style="margin-top:12px;opacity:.75;font-size:13px">${t("Host- en kerngegevens komen van de Supervisor en zijn alleen voor beheerders zichtbaar.")}</div>` : nothing}
       <div class="sblks">
         ${sblock("Home Assistant", ha, hc.version || "")}
-        ${sblock(t("Host"), hostRows, `${updates.length} ${t("updates")}`)}
+        ${sblock(t("Host"), hostRows, [`${updates.length} ${t("updates")}`, updates.some(u => u.busy) ? t("{n} bezig", { n: updates.filter(u => u.busy).length }) : null].filter(Boolean).join(" · "))}
         ${sblock(t("Onbereikbaar"), offline.map(({ e, r }) => srow({ icon: "mdi:lan-disconnect", svg: "network_off", name: name(p.hass, e), sub: `${r.name} · ${t("sinds {t}", { t: relTime(e.state?.last_changed) })}`, pill: t("Offline"), dim: true, tap: more(e.id) })), `${offline.length}`)}
       </div>` };
 }
@@ -174,7 +179,7 @@ function sensors(p) {
   const block = (title, rows, meta = "") => rows.length ? html`<div class="sblk"><h3>${title}${meta ? html`<b>${meta}</b>` : nothing}</h3>${rows}</div>` : nothing;
   const total = p.rooms.reduce((n, r) => n + roomRows(r).length, 0), lowB = batteries.filter(b => b.v <= low);
   const attention = [
-    ...(filter === "all" || filter === "update" ? updates.map(u => srow({ icon: u.kind === t("Firmware") ? "mdi:chip" : "mdi:update", svg: "update", name: u.title, sub: `${u.busy ? t("Bezig…") : `${u.from || "?"} → ${u.to || "?"}`}${u.canInstall ? " · " + t("tik = installeren") : ""}`, pill: t("Update"), on: true, tap: () => installUpdate(p, u) })) : []),
+    ...(filter === "all" || filter === "update" ? updates.map(u => updRow(p, u)) : []),
     ...(filter === "all" || filter === "battery" ? (filter === "battery" ? batteries : lowB).map(({ e, r, v }) => R.batt(e, r, v, true)) : []),
     ...(filter === "all" || filter === "offline" ? offline.map(({ e, r }) => srow({ icon: "mdi:lan-disconnect", svg: "network_off", name: name(p.hass, e), sub: `${r.name} · ${t("sinds {t}", { t: relTime(e.state?.last_changed) })}`, pill: t("Offline"), dim: true, tap: more(e.id) })) : []),
   ];
@@ -236,8 +241,14 @@ export const pageStyles = `
   .srow .val{font-size:15px;font-weight:700;letter-spacing:-.3px;min-width:64px;text-align:right}
   .srow .val small{font-size:11px;font-weight:600;color:var(--fg-3);margin-left:3px}
   .srow .val.dim{color:var(--fg-3)}
+  .srow{position:relative}
+  .srow .prog{position:absolute;left:20px;right:20px;bottom:0;height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;pointer-events:none}
+  .srow .prog b{display:block;height:100%;border-radius:2px;background:rgba(255,255,255,.9);transition:width .6s}
+  .srow .prog.ind b{width:30%;animation:prog-ind 1.4s ease-in-out infinite}
+  @keyframes prog-ind{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
   .srow .st{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:1px 8px 0 10px;line-height:1;border-radius:999px;background:rgba(255,255,255,.12);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--fg-2)}
   .srow.on .st{background:rgba(255,255,255,.9);color:#1d1d1f}
+  .srow>.st{grid-column:3/-1;justify-self:end;min-width:70px;white-space:nowrap}   /* a longer pill (Installing) grows to the left instead of being cut off */
   .srow.dim{color:var(--fg-3)}
   .srow.err .st{background:rgba(242,122,92,.6);color:#fff}
   .srow .tog{width:38px;height:22px;border-radius:999px;background:rgba(255,255,255,.18);position:relative;justify-self:end;cursor:pointer;flex:none;transition:background .2s}
@@ -295,6 +306,8 @@ export const pageStyles = `
     .kpi .v{font-size:22px}
     .chart{padding:14px}
     .srow{grid-template-columns:22px 1fr 50px max-content;gap:10px;padding:9px 14px;font-size:13px}
+    .srow .prog{left:14px;right:14px}
+    .srow>.st{min-width:50px}
     .sblk h3{padding:10px 14px 6px}
     .hab{height:40px;padding:0 14px;font-size:11px;margin-top:2px}
     .sec{margin-top:20px}

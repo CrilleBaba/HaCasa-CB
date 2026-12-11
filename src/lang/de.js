@@ -354,4 +354,6 @@ export default {
   "Verdiepingen": "Etagen", "{n} kamer": "{n} Raum", "{n} kamers": "{n} Räume", "niet in het menu zonder kamers": "ohne Räume nicht im Menü", "een verborgen verdieping verbergt ook haar kamers": "eine ausgeblendete Etage blendet auch ihre Räume aus", "Geldt als Navigatie (Algemeen) op per verdieping staat.": "Gilt, wenn Navigation (Allgemein) auf pro Etage steht.", "alle verdiepingen, op niveau zoals in Home Assistant": "alle Etagen, nach Ebene wie in Home Assistant", "Geen verdiepingen in Home Assistant (Instellingen › Ruimtes).": "Keine Etagen in Home Assistant (Einstellungen › Bereiche).",
   // Page settings → Opmaak (fork: HaCasa CB)
   "Opmaak": "Layout", "Startscherm": "Startbildschirm", "Startscherm: grote titel, kaarten onderaan. Kamer: kleine titel, kaarten eronder.": "Startbildschirm: großer Titel, Karten unten. Raum: kleiner Titel, Karten direkt darunter.",
+  // Updates in progress (fork: HaCasa CB)
+  "Installeert": "Wird installiert", "{n} bezig": "{n} werden installiert",
 };

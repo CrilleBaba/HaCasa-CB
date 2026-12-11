@@ -2,6 +2,11 @@
 
 HaCasa Nova CB is a fork of [HaCasa Nova](https://github.com/damianeickhoff/HaCasa). Its versions keep upstream's major.minor and count their own last number; the sections from 3.1.0 down are upstream's.
 
+## Unreleased
+
+- **Updates that are installing show their progress.** In the Host and Sensors lists an installing update gets a bar under its row, filled with the percentage when Home Assistant reports one and sliding when it does not; the pill shows the percentage or *Installing*. Tapping it opens Home Assistant's update dialog. The Host header counts them: *10 updates · 3 installing*.
+- **Update rows show the device name.** Firmware updates that all share a title (every ESPHome device says *ESPHome*) now show the device (*Outlet Right Balcony*) first, with the title on the second line.
+
 ## 3.1.3
 
 - **Car card: a button can start charging.** *Charging on/off* also accepts a `button` or `input_button` (for example a charger's *Authorize charging*); the card presses it. A button has no on/off state, so the card always offers *Charge* for it.
