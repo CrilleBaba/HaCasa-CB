@@ -228,4 +228,6 @@ export default {
   "Opmaak": "Diseño", "Startscherm": "Pantalla de inicio", "Startscherm: grote titel, kaarten onderaan. Kamer: kleine titel, kaarten eronder.": "Pantalla de inicio: título grande, tarjetas abajo. Habitación: título pequeño, tarjetas justo debajo.",
   // Updates in progress (fork: HaCasa CB)
   "Installeert": "Instalando", "{n} bezig": "{n} instalando",
+  // Settings → Camera's (fork: HaCasa CB)
+  "{n} zichtbaar · volgorde = pagina Camera's": "{n} visibles · orden = página Cámaras", "nieuwe camera's komen achteraan": "las cámaras nuevas van al final", "Geldt alleen voor de pagina Camera's; kamerkaarten en de deurbel-popup tonen elke camera.": "Solo se aplica a la página Cámaras; las tarjetas de habitación y la ventana del timbre muestran todas las cámaras.", "alle camera's, op naam": "todas las cámaras, por nombre",
 };

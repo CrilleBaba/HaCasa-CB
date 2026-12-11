@@ -356,4 +356,6 @@ export default {
   "Opmaak": "Layout", "Startscherm": "Startbildschirm", "Startscherm: grote titel, kaarten onderaan. Kamer: kleine titel, kaarten eronder.": "Startbildschirm: großer Titel, Karten unten. Raum: kleiner Titel, Karten direkt darunter.",
   // Updates in progress (fork: HaCasa CB)
   "Installeert": "Wird installiert", "{n} bezig": "{n} werden installiert",
+  // Settings → Camera's (fork: HaCasa CB)
+  "{n} zichtbaar · volgorde = pagina Camera's": "{n} sichtbar · Reihenfolge = Seite Kameras", "nieuwe camera's komen achteraan": "neue Kameras kommen ans Ende", "Geldt alleen voor de pagina Camera's; kamerkaarten en de deurbel-popup tonen elke camera.": "Gilt nur für die Seite Kameras; Raumkarten und das Türklingel-Pop-up zeigen jede Kamera.", "alle camera's, op naam": "alle Kameras, nach Name",
 };

@@ -2,6 +2,11 @@
 
 HaCasa Nova CB is a fork of [HaCasa Nova](https://github.com/damianeickhoff/HaCasa). Its versions keep upstream's major.minor and count their own last number; the sections from 3.1.0 down are upstream's.
 
+## Unreleased
+
+- **Settings → Cameras.** Choose which cameras the Cameras page shows and in which order, like Settings → Rooms: drag or ↑/↓ to reorder, × to hide, + to show, Reset for all cameras by name. New cameras show up last. Room cards and the doorbell pop-up still show every camera.
+- The Cameras page lists cameras by name (it used Home Assistant's order).
+
 ## 3.1.4
 
 - **Updates that are installing show their progress.** In the Host and Sensors lists an installing update gets a bar under its row, filled with the percentage when Home Assistant reports one and sliding when it does not; the pill shows the percentage or *Installing*. Tapping it opens Home Assistant's update dialog. The Host header counts them: *10 updates · 3 installing*.
