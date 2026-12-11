@@ -50,12 +50,16 @@ export const triggerCandidates = hass => Object.values(hass.states).filter(s => 
   .sort((a, b) => (a.attributes.friendly_name || a.entity_id).localeCompare(b.attributes.friendly_name || b.entity_id, "nl"));
 
 /* ---------- pending updates ---------- */
+/** progress of an installing update: update_percentage (HA 2024.11+) or the older numeric in_progress; null = installing without a percentage */
+const updPct = a => { const v = a.update_percentage ?? (typeof a.in_progress === "number" ? a.in_progress : null); return v == null || isNaN(+v) ? null : Math.max(0, Math.min(100, Math.round(+v))); };
+/** the device an update belongs to, by its user-given or own name (all ESPHome firmware updates share the title "ESPHome") */
+const updDevice = (hass, id) => { const d = hass.devices?.[hass.entities?.[id]?.device_id]; return d ? d.name_by_user || d.name || null : null; };
 export function pendingUpdates(hass) {
   return Object.values(hass.states)
     .filter(s => domain(s.entity_id) === "update" && s.state === "on" && !(s.attributes.skipped_version && s.attributes.skipped_version === s.attributes.latest_version))
     .map(s => ({ s, id: s.entity_id, title: s.attributes.title || (s.attributes.friendly_name || s.entity_id).replace(/ update$/i, ""), kind: s.attributes.device_class === "firmware" ? t("Firmware") : t("Software"),
-      from: s.attributes.installed_version, to: s.attributes.latest_version, busy: !!s.attributes.in_progress, canInstall: (s.attributes.supported_features & 1) === 1, summary: s.attributes.release_summary }))
-    .sort((a, b) => a.title.localeCompare(b.title, "nl"));
+      from: s.attributes.installed_version, to: s.attributes.latest_version, busy: !!s.attributes.in_progress, pct: s.attributes.in_progress ? updPct(s.attributes) : null, device: updDevice(hass, s.entity_id), canInstall: (s.attributes.supported_features & 1) === 1, summary: s.attributes.release_summary }))
+    .sort((a, b) => (a.device || a.title).localeCompare(b.device || b.title, "nl"));   // the order the rows show them in
 }
 export function installUpdate(p, u) {
   if (!u.canInstall || !p.hass.user?.is_admin) return p.moreInfo(u.id);   // update.install is refused for non-admins (#144): show HA's dialog instead
