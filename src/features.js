@@ -49,6 +49,17 @@ export function watchTriggers(p) {
 export const triggerCandidates = hass => Object.values(hass.states).filter(s => (domain(s.entity_id) === "binary_sensor" && ["occupancy", "motion", "sound", "vibration", "door", "opening", undefined].includes(s.attributes.device_class)) || domain(s.entity_id) === "event")
   .sort((a, b) => (a.attributes.friendly_name || a.entity_id).localeCompare(b.attributes.friendly_name || b.entity_id, "nl"));
 
+/* ---------- cameras page: which cameras and in which order (Settings › Cameras, config.cameras = { order, hidden }) ---------- */
+/** every camera (alphabetical), the shown ones in the chosen order (cameras not in the order, e.g. new ones, go last, alphabetical)
+    and the hidden ones. Only the Cameras page uses this: room cards and the doorbell pop-up keep every camera. */
+export function cameraList(hass, cfg) {
+  const nm = s => s.attributes.friendly_name || s.entity_id;
+  const all = Object.values(hass.states).filter(s => domain(s.entity_id) === "camera").sort((a, b) => nm(a).localeCompare(nm(b), locale()));
+  const order = cfg?.order || [], hidden = new Set(cfg?.hidden || []), at = s => { const i = order.indexOf(s.entity_id); return i < 0 ? Infinity : i; };
+  const shown = all.filter(s => !hidden.has(s.entity_id)).sort((a, b) => at(a) - at(b) || (at(a) === Infinity ? nm(a).localeCompare(nm(b), locale()) : 0));
+  return { all, shown, hidden: all.filter(s => hidden.has(s.entity_id)) };
+}
+
 /* ---------- pending updates ---------- */
 /** progress of an installing update: update_percentage (HA 2024.11+) or the older numeric in_progress; null = installing without a percentage */
 const updPct = a => { const v = a.update_percentage ?? (typeof a.in_progress === "number" ? a.in_progress : null); return v == null || isNaN(+v) ? null : Math.max(0, Math.min(100, Math.round(+v))); };

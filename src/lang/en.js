@@ -479,4 +479,6 @@ export default {
   "Opmaak": "Layout", "Startscherm": "Home screen", "Startscherm: grote titel, kaarten onderaan. Kamer: kleine titel, kaarten eronder.": "Home screen: large title, cards along the bottom. Room: small title, cards right below it.",
   // Updates in progress (fork: HaCasa CB)
   "Installeert": "Installing", "{n} bezig": "{n} installing",
+  // Settings → Camera's (fork: HaCasa CB)
+  "{n} zichtbaar · volgorde = pagina Camera's": "{n} visible · order = Cameras page", "nieuwe camera's komen achteraan": "new cameras go last", "Geldt alleen voor de pagina Camera's; kamerkaarten en de deurbel-popup tonen elke camera.": "Applies to the Cameras page only; room cards and the doorbell pop-up show every camera.", "alle camera's, op naam": "all cameras, by name",
 };

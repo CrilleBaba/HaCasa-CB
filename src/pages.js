@@ -8,7 +8,7 @@ import { domain, num, isOn, unavailable, isDown, relTime } from "./util.js";
 import { pressDir, label, cardCfg, camStream, ico, anyIco, energyOf } from "./cards.js";
 import { spark } from "./extras3.js";
 import { name, deviceName } from "./model.js";
-import { pendingUpdates, installUpdate } from "./features.js";
+import { pendingUpdates, installUpdate, cameraList } from "./features.js";
 import { pickNet, netCard, etaText } from "./extras3.js";
 
 export const PAGES = {
@@ -197,7 +197,7 @@ function sensors(p) {
 
 /* ---------- cameras: live snapshots as cards, tap for the stream ---------- */
 function cameras(p) {
-  const cams = Object.values(p.hass.states).filter(s => domain(s.entity_id) === "camera");
+  const cams = cameraList(p.hass, p.config.cameras).shown;   // order and hidden ones from Settings › Cameras
   const c = s => {
     const pic = s.attributes.entity_picture || null; // <hcn-cam-snap> refreshes every 10 s without flicker
     const roomName = p.rooms.find(r => r.ents.all.some(e => e.id === s.entity_id))?.name || "";

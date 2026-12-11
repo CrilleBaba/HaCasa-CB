@@ -4,7 +4,7 @@
 import { t, tn, locale, LANGUAGES } from "./i18n.js";
 import { html, nothing } from "lit";
 import { domain, slug, VARIANT, DEV, KEY, VERSION } from "./util.js";
-import { QUICK_TYPES, QUICK_DOMAINS, triggerCandidates, selfUpdate } from "./features.js";
+import { QUICK_TYPES, QUICK_DOMAINS, triggerCandidates, selfUpdate, cameraList } from "./features.js";
 import { PAGES } from "./pages.js";
 import { defaultsGrid } from "./defaults.js";
 import { dragRows } from "./drag.js";
@@ -75,6 +75,7 @@ export const TABS = [
   { id: "standaard", label: t("Kaartstandaarden"), sub: t("tikken, vasthouden, onderaan per soort kaart"), icon: "mdi:card-bulleted-settings-outline" },
   { id: "kamers", label: t("Kamers"), sub: t("welke en in welke volgorde"), icon: "mdi:floor-plan" },
   { id: "verdiepingen", label: t("Verdiepingen"), sub: t("welke en in welke volgorde"), icon: "mdi:layers-outline" },
+  { id: "cameras", label: t("Camera's"), sub: t("welke en in welke volgorde"), icon: "mdi:cctv" },
   { id: "startpagina", label: t("Startpagina"), sub: t("sensoren, weer, scènes, media"), icon: "mdi:home-outline" },
   { id: "acties", label: t("Snelle acties"), sub: t("knoppen onder de begroeting"), icon: "mdi:flash-outline" },
   { id: "meldingen", label: t("Bewegen & deurbel"), sub: t("bewegingsbalk, camera-popup"), icon: "mdi:motion-sensor" },
@@ -108,6 +109,11 @@ export function renderSettings(p) {
   const hiddenFloors = floorList.filter(f => !shownFloors.includes(f));
   const setFloors = list => set("floors", list.map(f => f.id));
   const moveFloor = (i, dir) => { const l = [...shownFloors]; const j = i + dir; if (j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j], l[i]]; setFloors(l); };
+  // cameras: d.cameras = { order, hidden } for the Cameras page; cameras in neither (new ones) are shown last
+  const cams = cameraList(hass, d.cameras), camName = c => c.attributes.friendly_name || c.entity_id;
+  const camSub = c => [p.rooms.find(r => r.ents.all.some(e => e.id === c.entity_id))?.name, c.state === "unavailable" ? t("Onbereikbaar") : null, c.entity_id].filter(Boolean).join(" · ");
+  const setCams = (shown, hidden = cams.hidden) => set("cameras", { order: shown.map(c => c.entity_id), hidden: hidden.map(c => c.entity_id) });
+  const moveCam = (i, dir) => { const l = [...cams.shown]; const j = i + dir; if (j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j], l[i]]; setCams(l); };
   const floorSub = f => [tn(f.n, "{n} kamer", "{n} kamers"), f.n ? "" : t("niet in het menu zonder kamers")].filter(Boolean).join(" · ");
 
   const waste = d.home?.waste || [], setWaste = (i, k, v) => setHome("waste", waste.map((x, j) => j === i ? { ...x, [k]: v } : x));
@@ -162,6 +168,16 @@ export function renderSettings(p) {
         <button title=${t("Verbergen")} @click=${() => setRooms(selected.filter(x => x.id !== a.id))}>×</button></li>`)}
       ${rest.map(a => html`<li><span>${a.name}</span><button title=${t("Tonen")} @click=${() => setRooms([...selected, a])}>+</button></li>`)}
     </ul>`),
+
+    cameras: sec(t("Camera's"), t("{n} zichtbaar · volgorde = pagina Camera's", { n: cams.shown.length }) + " · " + t("nieuwe camera's komen achteraan"), html`
+      ${cams.all.length ? html`<ul class="rooms" data-drag>
+      ${cams.shown.map((c, i) => html`<li class=${p.camDrag === c.entity_id ? "on drag" : "on"} data-k=${c.entity_id}><span class="grip" title=${t("Sleep om te verplaatsen")} @pointerdown=${ev => dragRows(ev, c.entity_id, order => { p.camDrag = c.entity_id; setCams(order.map(id => cams.shown.find(x => x.entity_id === id))); }, order => { p.camDrag = null; setCams(order.map(id => cams.shown.find(x => x.entity_id === id))); })}><ha-icon icon="mdi:drag"></ha-icon></span><span>${camName(c)}<small>${camSub(c)}</small></span>
+        <button title=${t("Omhoog")} @click=${() => moveCam(i, -1)}>↑</button><button title=${t("Omlaag")} @click=${() => moveCam(i, 1)}>↓</button>
+        <button title=${t("Verbergen")} @click=${() => setCams(cams.shown.filter(x => x !== c), [...cams.hidden, c])}>×</button></li>`)}
+      ${cams.hidden.map(c => html`<li><span>${camName(c)}<small>${camSub(c)}</small></span><button title=${t("Tonen")} @click=${() => setCams([...cams.shown, c], cams.hidden.filter(x => x !== c))}>+</button></li>`)}
+      </ul>
+      <div class="hint">${t("Geldt alleen voor de pagina Camera's; kamerkaarten en de deurbel-popup tonen elke camera.")}${d.cameras ? html` <button @click=${() => set("cameras", undefined)}>${t("Herstel")}</button> ${t("alle camera's, op naam")}` : nothing}</div>`
+      : html`<div class="hint">${t("Geen camera's gevonden")}</div>`}`),
 
     verdiepingen: sec(t("Verdiepingen"), t("{n} zichtbaar · volgorde = navigatie", { n: shownFloors.length }) + " · " + t("een verborgen verdieping verbergt ook haar kamers"), html`
       ${d.navMode !== "floors" ? html`<div class="hint">${t("Geldt als Navigatie (Algemeen) op per verdieping staat.")}</div>` : nothing}
@@ -295,7 +311,7 @@ export const settingsStyles = `
   .settings .rooms li span.grip{flex:none;display:grid;place-items:center;width:26px;margin:-6px 2px -6px -6px;padding:6px 0;cursor:grab;touch-action:none;opacity:.6}
   .settings .rooms li span.grip ha-icon{--mdc-icon-size:20px}
   .settings .rooms li.drag{background:rgba(255,255,255,.3);box-shadow:0 8px 24px rgba(0,0,0,.25)}
-  .settings .rooms li small{display:block;font-size:12px;font-weight:500;opacity:.8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .settings .rooms li small{display:block;font-size:12px;font-weight:500;opacity:.8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;contain:inline-size}   /* a long sub line (camera entity id) is cut with … instead of widening the card on phones */
   .settings button{border:0;border-radius:var(--r-sm);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:9px 13px;cursor:pointer}
   .settings button.on,.settings button.primary{background:rgba(255,255,255,.4)}
   .settings .chips{display:flex;flex-wrap:wrap;gap:6px}
