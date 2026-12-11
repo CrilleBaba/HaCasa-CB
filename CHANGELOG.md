@@ -2,6 +2,10 @@
 
 HaCasa Nova CB is a fork of [HaCasa Nova](https://github.com/damianeickhoff/HaCasa). Its versions keep upstream's major.minor and count their own last number; the sections from 3.1.0 down are upstream's.
 
+## Unreleased
+
+- **Camera cards follow their card settings.** *Show → Name / Subtitle* now hide the name or the status line (with both off, the dark fade over the picture goes too), and a subtitle template replaces the status. The Cameras page uses the same card, so a custom name, Show and the visibility condition apply there as well. Camera cards have no state in the corner, so that option is no longer offered for them.
+
 ## 3.1.5
 
 - **Settings → Cameras.** Choose which cameras the Cameras page shows and in which order, like Settings → Rooms: drag or ↑/↓ to reorder, × to hide, + to show, Reset for all cameras by name. New cameras show up last. Room cards and the doorbell pop-up still show every camera.

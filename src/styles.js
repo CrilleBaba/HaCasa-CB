@@ -287,6 +287,7 @@ export const styles = css`
   .card.cam hcn-cam-snap{z-index:-1}
   .card.cam::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,20,20,.75),rgba(20,20,20,0) 60%);pointer-events:none}
   .card.cam .n,.card.cam .s,.card.cam .i{position:relative}
+  .card.cam.noname.nosub::before{display:none}   /* nothing written on the picture: no dark fade either */
   /* power strip sockets */
   .card.pstrip{padding-bottom:92px}
   .card .socks{position:absolute;left:var(--cp);right:var(--cp);bottom:var(--cp);display:flex;gap:6px}
