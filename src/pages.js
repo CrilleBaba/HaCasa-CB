@@ -5,7 +5,7 @@ import { html, nothing } from "lit";
 import { classMap } from "lit/directives/class-map.js";
 import { domain, num, isOn, unavailable, isDown, relTime } from "./util.js";
 
-import { pressDir, label, cardCfg, camStream, ico, anyIco, energyOf } from "./cards.js";
+import { pressDir, label, cardCfg, camStream, ico, anyIco, energyOf, roomCameraCard } from "./cards.js";
 import { spark } from "./extras3.js";
 import { name, deviceName } from "./model.js";
 import { pendingUpdates, installUpdate, cameraList } from "./features.js";
@@ -197,18 +197,9 @@ function sensors(p) {
 
 /* ---------- cameras: live snapshots as cards, tap for the stream ---------- */
 function cameras(p) {
-  const cams = cameraList(p.hass, p.config.cameras).shown;   // order and hidden ones from Settings › Cameras
-  const c = s => {
-    const pic = s.attributes.entity_picture || null; // <hcn-cam-snap> refreshes every 10 s without flicker
-    const roomName = p.rooms.find(r => r.ents.all.some(e => e.id === s.entity_id))?.name || "";
-    return html`<div class=${classMap({ card: true, cam: true, unavailable: unavailable(s) })}
-        ${pressDir(p, { tap: () => p.openPopup({ type: "camera", s }), hold: () => p.moreInfo(s.entity_id) })}>
-      ${pic ? html`<hcn-cam-snap .src=${pic} .stream=${camStream(s)} .live=${!!cardCfg(p, s.entity_id).live}></hcn-cam-snap>` : nothing}
-      <div class="n">${s.attributes.friendly_name || s.entity_id}</div>
-      <div class="s">${unavailable(s) ? t("Onbereikbaar") : s.state === "recording" ? t("Neemt op") : s.state === "streaming" ? t("Live") : roomName || t("Inactief")}</div>
-      ${!pic ? html`<div class="i">${ico("mdi:cctv")}</div>` : nothing}
-    </div>`;
-  };
+  const cams = cameraList(p.hass, p.config.cameras).shown.filter(s => !p.condHiddenCard(s.entity_id));   // order and hidden ones from Settings › Cameras; a card's visibility condition applies too
+  // the same card as on room pages (card settings apply); idle subtitle = the room. <hcn-cam-snap> refreshes every 10 s without flicker
+  const c = s => roomCameraCard(p, { id: s.entity_id, state: s }, p.rooms.find(r => r.ents.all.some(e => e.id === s.entity_id))?.name || t("Inactief"));
   return { sub: cams.length ? t("{n} camera's · tik voor live beeld", { n: cams.length }) : t("Geen camera's gevonden"), body: sec(t("Camera's"), cams.map(c)) };
 }
 

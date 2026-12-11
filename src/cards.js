@@ -503,15 +503,17 @@ export function camStream(s) {
   return token && base ? `${base}?token=${token}` : s?.attributes?.entity_picture || null;
 }
 /** camera assigned to this room */
-export function roomCameraCard(p, e) {
-  const s = e.state, un = unavailable(s), pic = s?.attributes?.entity_picture || null;
-  return html`<div class=${classMap({ card: true, cam: true, unavailable: un })}
+/** camera card, on room pages and the Cameras page: follows its card settings (name, Show name/subtitle, subtitle template).
+    `idle` = the subtitle while the camera is idle (the Cameras page passes the room name) */
+export function roomCameraCard(p, e, idle = t("Camera")) {
+  const s = e.state, un = unavailable(s), pic = s?.attributes?.entity_picture || null, cfg = cardCfg(p, e.id);
+  return html`<div class=${classMap({ card: true, cam: true, unavailable: un, ...infoCls(cfg) })}
       ${pressDir(p, { tap: () => p.openPopup({ type: "camera", s }), hold: () => p.moreInfo(e.id) })}>
     ${pic ? html`<hcn-cam-snap .src=${pic} .stream=${camStream(s)} .live=${!!cardCfg(p, e.id).live}></hcn-cam-snap>` : nothing}
     ${un ? ua() : nothing}
     <div class="n">${label(p, e)}</div>
-    <div class="s">${un ? t("Onbereikbaar") : s.state === "recording" ? t("Neemt op") : s.state === "streaming" ? t("Live") : t("Camera")}</div>
-    ${!pic ? html`<div class="i">${ico("mdi:cctv", "camera")}</div>` : nothing}
+    <div class="s">${ovr(p, e.id, "label") ?? (un ? t("Onbereikbaar") : s.state === "recording" ? t("Neemt op") : s.state === "streaming" ? t("Live") : idle || t("Camera"))}</div>
+    ${!pic ? html`<div class="i">${cfg.icon ? anyIco(cfg.icon) : ico("mdi:cctv", "camera")}</div>` : nothing}
   </div>`;
 }
 
