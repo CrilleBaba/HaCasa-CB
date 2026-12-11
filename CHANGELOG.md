@@ -2,7 +2,7 @@
 
 HaCasa Nova CB is a fork of [HaCasa Nova](https://github.com/damianeickhoff/HaCasa). Its versions keep upstream's major.minor and count their own last number; the sections from 3.1.0 down are upstream's.
 
-## Unreleased
+## 3.1.6
 
 - **Camera cards follow their card settings.** *Show → Name / Subtitle* now hide the name or the status line (with both off, the dark fade over the picture goes too), and a subtitle template replaces the status. The Cameras page uses the same card, so a custom name, Show and the visibility condition apply there as well. Camera cards have no state in the corner, so that option is no longer offered for them.
 
