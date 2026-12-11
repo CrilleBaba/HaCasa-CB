@@ -2,7 +2,7 @@
 
 HaCasa Nova CB is a fork of [HaCasa Nova](https://github.com/damianeickhoff/HaCasa). Its versions keep upstream's major.minor and count their own last number; the sections from 3.1.0 down are upstream's.
 
-## Unreleased
+## 3.1.5
 
 - **Settings → Cameras.** Choose which cameras the Cameras page shows and in which order, like Settings → Rooms: drag or ↑/↓ to reorder, × to hide, + to show, Reset for all cameras by name. New cameras show up last. Room cards and the doorbell pop-up still show every camera.
 - The Cameras page lists cameras by name (it used Home Assistant's order).
